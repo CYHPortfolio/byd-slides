@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Behind Your Drive – 2027 Family Fit Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;font-family:'Malgun Gothic',system-ui,sans-serif;color:#fff}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;aspect-ratio:16/9;width:min(100vw,calc(100vh*16/9));background:#000;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s}
+.slide.active{opacity:1;visibility:visible}
+.slide>img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.75));z-index:30;transition:opacity .3s}
+#ui button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:14px}
+#ui button:hover{background:rgba(95,216,255,.35)}
+#ui span{font-size:14px;min-width:70px;text-align:center}
+#ui small{color:#9fb;opacity:.8;font-size:12px}
+body.fs #ui{opacity:0;pointer-events:none}
+#bar{position:fixed;left:0;top:0;height:3px;background:#5fd8ff;z-index:40;transition:width .3s}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);border:1px solid #5fd8ff;padding:8px 18px;border-radius:20px;font-size:14px;z-index:50;opacity:0;transition:opacity .4s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="viewport"><div id="stage">
+  <div id="slides"></div>
+  </div></div>
+<div id="ui"><button id="prev">◀ 이전</button><span id="pg">1 / 19</span><button id="next">다음 ▶</button><button id="fsb">전체화면 (F5)</button><small>← → 키로 이동</small></div>
+<div id="toast"></div>
+<script>
+const N=19,slides=document.getElementById('slides'),stage=document.getElementById('stage');
+for(let i=1;i<=N;i++){
+  const s=document.createElement('div');s.className='slide';s.dataset.n=i;
+  s.innerHTML=`<img src="slides/s${String(i).padStart(2,'0')}.jpg" alt="슬라이드 ${i}" draggable="false">`;
+  slides.appendChild(s);
+}
+const all=[...document.querySelectorAll('.slide')];
+let cur=0;
+function go(n){
+  cur=Math.max(0,Math.min(N-1,n));
+  all.forEach((s,i)=>s.classList.toggle('active',i===cur));
+  document.getElementById('pg').textContent=`${cur+1} / ${N}`;
+  document.getElementById('bar').style.width=((cur+1)/N*100)+'%';
+  [cur+1,cur-1].forEach(j=>{if(j>=0&&j<N)new Image().src=all[j].querySelector('img').src});
+  history.replaceState(null,'','#'+(cur+1));
+}
+function toggleFS(){
+  if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen();
+}
+document.addEventListener('fullscreenchange',()=>{
+  const f=!!document.fullscreenElement;document.body.classList.toggle('fs',f);
+  if(f)toast('← → 로 이동 · Esc 종료');
+});
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='F5'){e.preventDefault();toggleFS();return}
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='ArrowUp'){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);
+  else if(e.key==='End')go(N-1);
+});
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('fsb').onclick=toggleFS;
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
