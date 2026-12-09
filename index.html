@@ -22,6 +22,18 @@ body.fs{--strip:0px}
 .tbl{border-collapse:collapse;table-layout:fixed;border-spacing:0}
 .tbl td{overflow:hidden}
 .media{object-fit:cover;background:#000}
+/* 2번 슬라이드 물결: 겹마다 속도·방향·모양이 다르게 움직임 (슬라이드가 보일 때만 재생) */
+.wv{transform-origin:50% 38%;will-change:transform,opacity;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate;animation-play-state:paused}
+.slide.active .wv{animation-play-state:running}
+.wv1{animation-name:wvA;animation-duration:9s}
+.wv2{mix-blend-mode:screen;animation-name:wvB;animation-duration:7s;opacity:.55!important;filter:hue-rotate(-18deg)}
+.wv3{mix-blend-mode:screen;animation-name:wvC;animation-duration:11s;opacity:.5!important;filter:url(#ripple) hue-rotate(22deg)}
+.wv4{mix-blend-mode:screen;animation-name:wvD;animation-duration:13s;opacity:.4!important}
+@keyframes wvA{from{transform:translateX(-14px) scaleY(.92)}to{transform:translateX(14px) scaleY(1.1)}}
+@keyframes wvB{from{transform:translateX(34px) scaleY(1.25) skewX(-3deg)}to{transform:translateX(-30px) scaleY(.78) skewX(3deg)}}
+@keyframes wvC{from{transform:translateY(-12px) scale(1.04,.85)}to{transform:translateY(14px) scale(.98,1.3)}}
+@keyframes wvD{from{transform:translateX(-50px) scaleY(.7) scaleX(1.06)}to{transform:translateX(46px) scaleY(1.45) scaleX(.96)}}
+@media (prefers-reduced-motion:reduce){.wv{animation:none}}
 #strip{position:fixed;left:0;right:0;bottom:0;height:var(--strip);display:flex;align-items:center;gap:10px;padding:0 12px;background:#0b0d12;border-top:1px solid rgba(255,255,255,.12);z-index:30}
 body.fs #strip{display:none}
 #thumbs{cursor:grab;user-select:none;flex:1;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:10px 4px;scrollbar-width:thin;scrollbar-color:#345 transparent}
@@ -40,6 +52,7 @@ body.fs #strip{display:none}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><filter id="ripple" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.003 0.018" numOctaves="2" seed="3" result="n"><animate attributeName="baseFrequency" dur="14s" values="0.003 0.018;0.006 0.026;0.003 0.018" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="bar"></div>
 <div id="viewport"><div id="frame"><div id="deck">
 <section class="slide" id="s1" style="background:#000000">
@@ -52,7 +65,10 @@ body.fs #strip{display:none}
 <div class="el txt" data-name="TextBox 8" style="left:23.0px;top:318.0px;width:555.0px;height:65.0px;padding:2.5px 0.0px 2.5px 0.0px;justify-content:center;text-shadow:1.61px 1.61px 0.00px #000;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:45.5px;color:rgba(124,244,250,0.59);">2027 Family Fit Studio</span></p></div>
 </section>
 <section class="slide" id="s2" style="background:#000000">
-<img class="el pic" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;opacity:0.81;" src="assets/image4.png" alt="" draggable="false">
+<img class="el pic wv wv1" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;opacity:0.81;" src="assets/image4.png" alt="" draggable="false">
+<img class="el pic wv wv2" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;opacity:0.81;" src="assets/image4.png" alt="" draggable="false">
+<img class="el pic wv wv3" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;opacity:0.81;" src="assets/image4.png" alt="" draggable="false">
+<img class="el pic wv wv4" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;opacity:0.81;" src="assets/image4.png" alt="" draggable="false">
 <img class="el pic" data-name="Picture 3" style="left:559.0px;top:134.0px;width:299.0px;height:66.0px;" src="assets/image5.png" alt="" draggable="false">
 <img class="el pic" data-name="Picture 4" style="left:108.0px;top:389.0px;width:222.0px;height:312.0px;transform:rotate(270deg);opacity:0.23;" src="assets/image6.png" alt="" draggable="false">
 <img class="el pic" data-name="Picture 5" style="left:54.0px;top:456.0px;width:70.0px;height:198.0px;" src="assets/image8.png" alt="" draggable="false">
