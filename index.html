@@ -34,6 +34,8 @@ body.fs{--strip:0px}
 @keyframes wvC{from{transform:translateY(-12px) scale(1.04,.85)}to{transform:translateY(14px) scale(.98,1.3)}}
 @keyframes wvD{from{transform:translateX(-50px) scaleY(.7) scaleX(1.06)}to{transform:translateX(46px) scaleY(1.45) scaleX(.96)}}
 @media (prefers-reduced-motion:reduce){.wv{animation:none}}
+.stepfill{opacity:0;transition:opacity .5s ease}.stepfill.on{opacity:1}
+[data-stext] span{transition:color .5s ease}[data-stext].on span{color:rgba(0,0,0,.92)!important}
 #strip{position:fixed;left:0;right:0;bottom:0;height:var(--strip);display:flex;align-items:center;gap:10px;padding:0 12px;background:#0b0d12;border-top:1px solid rgba(255,255,255,.12);z-index:30}
 body.fs #strip{display:none}
 #thumbs{cursor:grab;user-select:none;flex:1;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:10px 4px;scrollbar-width:thin;scrollbar-color:#345 transparent}
@@ -94,22 +96,26 @@ body.fs #strip{display:none}
 - 가설과 검증 계획
 - 기대효과 및 결론</span></p></div>
 </section>
-<section class="slide" id="s3" style="background:#000000">
+<section class="slide" id="s3" data-steps="4" style="background:#000000">
 <img class="el pic" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;opacity:0.21;" src="assets/image22.png" alt="" draggable="false">
 <img class="el pic" data-name="Picture 3" style="left:176.0px;top:327.0px;width:1088.0px;height:128.0px;" src="assets/image23.png" alt="" draggable="false">
 <img class="el pic" data-name="Picture 4" style="left:431.0px;top:120.0px;width:579.0px;height:66.0px;" src="assets/image25.png" alt="" draggable="false">
 <img class="el pic" data-name="Picture 5" style="left:195.0px;top:354.0px;width:279.0px;height:279.0px;" src="assets/image26.png" alt="" draggable="false">
 <img class="el pic" data-name="Picture 6" style="left:453.0px;top:354.0px;width:279.0px;height:279.0px;" src="assets/image28.png" alt="" draggable="false">
 <img class="el pic" data-name="Picture 7" style="left:966.0px;top:354.0px;width:279.0px;height:279.0px;" src="assets/image30.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 8" style="left:710.0px;top:354.0px;width:278.0px;height:278.0px;" src="assets/image32.png" alt="" draggable="false">
-<div class="el txt" data-name="TextBox 9" style="left:230.0px;top:433.0px;width:210.0px;height:39.0px;padding:1.47px 0.0px 1.47px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:26.72px;color:rgba(255,255,255,0.92);">선정 이유</span></p></div>
-<div class="el txt" data-name="TextBox 10" style="left:192.0px;top:503.0px;width:275.0px;height:30.0px;padding:2.1px 0.0px 2.1px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.185"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:20px;color:rgba(255,255,255,0.92);">기술과 인식의 간극이 큰 브랜드</span></p></div>
-<div class="el txt" data-name="TextBox 11" style="left:503.0px;top:433.0px;width:178.0px;height:39.0px;padding:1.47px 0.0px 1.47px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:26.72px;color:rgba(255,255,255,0.92);">목적</span></p></div>
-<div class="el txt" data-name="TextBox 12" style="left:494.0px;top:503.0px;width:195.0px;height:30.0px;padding:2.1px 0.0px 2.1px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.185"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:20px;color:rgba(255,255,255,0.92);">신뢰를 체험으로 바꾸기</span></p></div>
-<div class="el txt" data-name="TextBox 13" style="left:741.0px;top:433.0px;width:216.0px;height:39.0px;padding:1.47px 0.0px 1.47px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:26.72px;color:rgba(0,0,0,0.92);">목표</span></p></div>
-<div class="el txt" data-name="TextBox 14" style="left:751.0px;top:503.0px;width:195.0px;height:30.0px;padding:2.1px 0.0px 2.1px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.185"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:20px;color:rgba(0,0,0,0.92);">시승 신청으로 연결</span></p></div>
-<div class="el txt" data-name="TextBox 15" style="left:997.0px;top:433.0px;width:216.0px;height:39.0px;padding:1.47px 0.0px 1.47px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:26.72px;color:rgba(255,255,255,0.92);">대상 모델</span></p></div>
-<div class="el txt" data-name="TextBox 16" style="left:1008.0px;top:503.0px;width:195.0px;height:30.0px;padding:2.1px 0.0px 2.1px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.185"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:20px;color:rgba(255,255,255,0.92);">씨라이언 6 DM-i</span></p></div>
+<img class="el pic" data-name="Picture 8" style="left:710.0px;top:354.0px;width:278.0px;height:278.0px;" src="assets/image26.png" alt="" draggable="false">
+<img class="el pic stepfill" data-fill="1" style="left:195px;top:354.0px;width:279px;height:279px;" src="assets/image32.png" alt="" draggable="false">
+<img class="el pic stepfill" data-fill="2" style="left:453px;top:354.0px;width:279px;height:279px;" src="assets/image32.png" alt="" draggable="false">
+<img class="el pic stepfill" data-fill="3" style="left:710px;top:354.0px;width:278px;height:278px;" src="assets/image32.png" alt="" draggable="false">
+<img class="el pic stepfill" data-fill="4" style="left:966px;top:354.0px;width:279px;height:279px;" src="assets/image32.png" alt="" draggable="false">
+<div class="el txt" data-name="TextBox 9" data-stext="1" style="left:230.0px;top:433.0px;width:210.0px;height:39.0px;padding:1.47px 0.0px 1.47px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:26.72px;color:rgba(255,255,255,0.92);">선정 이유</span></p></div>
+<div class="el txt" data-name="TextBox 10" data-stext="1" style="left:192.0px;top:503.0px;width:275.0px;height:30.0px;padding:2.1px 0.0px 2.1px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.185"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:20px;color:rgba(255,255,255,0.92);">기술과 인식의 간극이 큰 브랜드</span></p></div>
+<div class="el txt" data-name="TextBox 11" data-stext="2" style="left:503.0px;top:433.0px;width:178.0px;height:39.0px;padding:1.47px 0.0px 1.47px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:26.72px;color:rgba(255,255,255,0.92);">목적</span></p></div>
+<div class="el txt" data-name="TextBox 12" data-stext="2" style="left:494.0px;top:503.0px;width:195.0px;height:30.0px;padding:2.1px 0.0px 2.1px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.185"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:20px;color:rgba(255,255,255,0.92);">신뢰를 체험으로 바꾸기</span></p></div>
+<div class="el txt" data-name="TextBox 13" data-stext="3" style="left:741.0px;top:433.0px;width:216.0px;height:39.0px;padding:1.47px 0.0px 1.47px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:26.72px;color:rgba(255,255,255,0.92);">목표</span></p></div>
+<div class="el txt" data-name="TextBox 14" data-stext="3" style="left:751.0px;top:503.0px;width:195.0px;height:30.0px;padding:2.1px 0.0px 2.1px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.185"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:20px;color:rgba(255,255,255,0.92);">시승 신청으로 연결</span></p></div>
+<div class="el txt" data-name="TextBox 15" data-stext="4" style="left:997.0px;top:433.0px;width:216.0px;height:39.0px;padding:1.47px 0.0px 1.47px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:26.72px;color:rgba(255,255,255,0.92);">대상 모델</span></p></div>
+<div class="el txt" data-name="TextBox 16" data-stext="4" style="left:1008.0px;top:503.0px;width:195.0px;height:30.0px;padding:2.1px 0.0px 2.1px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.185"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:20px;color:rgba(255,255,255,0.92);">씨라이언 6 DM-i</span></p></div>
 <div class="el txt" data-name="TextBox 17" style="left:458.0px;top:678.0px;width:547.0px;height:37.0px;padding:1.37px 0.0px 1.37px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:25px;letter-spacing:-1px;color:rgba(255,255,255,0.92);">평일은 전기로, 먼 길은 여유롭게</span></p></div>
 <img class="el pic" data-name="Picture 18" style="left:176.0px;top:329.0px;width:1088.0px;height:128.0px;" src="assets/image34.png" alt="" draggable="false">
 <div class="el txt" data-name="TextBox 19" style="left:409.0px;top:200.0px;width:644.0px;height:37.0px;padding:1.37px 0.0px 1.37px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:25px;letter-spacing:-1px;color:rgba(255,255,255,0.92);">씨라이언 6 DM-i로 가족의 선택지를 넓히는 오프라인 체험 캠페인</span></p></div>
@@ -365,7 +371,7 @@ function fit(){
   const sh=document.body.classList.contains('fs')?0:116,k=Math.min(innerWidth/1440,(innerHeight-sh)/810);
   deck.style.transform=`scale(${k})`;frame.style.width=1440*k+'px';frame.style.height=810*k+'px';
 }
-function go(n){
+function _go(n){
   cur=Math.max(0,Math.min(N-1,n));
   all.forEach((s,i)=>{s.classList.toggle('active',i===cur);if(i!==cur)s.querySelectorAll('video').forEach(v=>v.pause())});
   [...thumbs.children].forEach((e,i)=>e.classList.toggle('on',i===cur));
@@ -374,6 +380,12 @@ function go(n){
   document.getElementById('bar').style.width=((cur+1)/N*100)+'%';
   history.replaceState(null,'','#'+(cur+1));
 }
+let step=0;
+const stepsOf=i=>+all[i].dataset.steps||0;
+function applyStep(){const e=all[cur];e.querySelectorAll('[data-fill]').forEach(x=>x.classList.toggle('on',+x.dataset.fill===step));e.querySelectorAll('[data-stext]').forEach(x=>x.classList.toggle('on',+x.dataset.stext===step))}
+function go(n,back){_go(n);step=back?stepsOf(cur):0;applyStep()}
+function next(){if(step<stepsOf(cur)){step++;applyStep()}else go(cur+1)}
+function prev(){if(step>0){step--;applyStep()}else go(cur-1,true)}
 function toggleFS(){
   if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
   else document.exitFullscreen();
@@ -385,13 +397,13 @@ document.addEventListener('fullscreenchange',()=>{
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 document.addEventListener('keydown',e=>{
   if(e.key==='F5'){e.preventDefault();toggleFS();return}
-  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();go(cur+1)}
-  else if(e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='ArrowUp'){e.preventDefault();go(cur-1)}
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();next()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='ArrowUp'){e.preventDefault();prev()}
   else if(e.key==='Home')go(0);
   else if(e.key==='End')go(N-1);
 });
-document.getElementById('prev').onclick=()=>go(cur-1);
-document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=prev;
+document.getElementById('next').onclick=next;
 document.getElementById('fsb').onclick=toggleFS;
 addEventListener('resize',fit);fit();
 go((parseInt(location.hash.slice(1))||1)-1);
