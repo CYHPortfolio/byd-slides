@@ -430,9 +430,9 @@ body.fs #strip{display:none}
 <div class="el txt" data-name="TextBox 6" style="left:22.0px;top:37.0px;width:37.0px;height:30.0px;padding:0.88px 0.0px 0.88px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16px;color:#ffffff;">04</span></p></div>
 <div class="el txt" data-name="TextBox 7" style="left:8.0px;top:70.0px;width:318.0px;height:26.0px;padding:0.96px 0.0px 0.96px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:400;font-size:17.41px;letter-spacing:8px;color:rgba(255,255,255,0.59);">Behind Your Drive</span></p></div>
 </section>
-<section class="slide" id="s13" style="background:#000000">
+<section class="slide" id="s13" data-steps="1" style="background:#000000">
 <img class="el pic" data-name="Video 2" style="left:-49.0px;top:-28.0px;width:1539.0px;height:867.0px;transform:scaleX(-1);opacity:0.24;" src="assets/image110.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 3" style="left:476.0px;top:305.0px;width:942.0px;height:472.0px;" src="assets/image111.png" alt="" draggable="false">
+<img class="el pic car19" data-name="Picture 3" style="left:476.0px;top:305.0px;width:942.0px;height:472.0px;" src="assets/image111.png" alt="" draggable="false">
 <img class="el pic" data-name="Picture 4" style="left:-497.0px;top:136.0px;width:1067.0px;height:617.0px;transform:rotate(270deg);opacity:0.68;" src="assets/image112.png" alt="" draggable="false">
 <style>
 /* 마지막 슬라이드(기대효과·결론) 전용: Pretendard Regular, 강조색 #60d9ff */
@@ -445,6 +445,17 @@ body.fs #strip{display:none}
 .fx-num{flex:0 0 40px;height:40px;border-radius:50%;border:1px solid #60d9ff;color:#60d9ff;font-size:15px;display:flex;align-items:center;justify-content:center;background:rgba(96,217,255,.08)}
 .fx-h{font-size:19px;color:#fff;line-height:1.3}
 .fx-d{font-size:17px;color:rgba(255,255,255,.62);line-height:1.4;margin-top:4px}
+/* 19번: 마지막 장에서 → 를 누르면 자동차가 멀어지며 사라짐 (← 로 되돌림) */
+.car19{transform-origin:50% 100%}
+#s13[data-hl="1"] .car19{animation:car19Away 2.4s cubic-bezier(.42,0,.7,.75) forwards}
+@keyframes car19Away{
+0%{transform:none;opacity:1;filter:none}
+6%{transform:translate(0,2px)}
+12%{transform:translate(0,-1px)}
+18%{transform:none}
+85%{opacity:.9}
+100%{transform:translate(-70px,-150px) scale(.16);opacity:0;filter:blur(2px)}}
+@media (prefers-reduced-motion:reduce){#s13[data-hl="1"] .car19{animation:none;opacity:0;transition:opacity .6s}}
 </style>
 <div class="el fx fx-eye" data-name="fx eyebrow" style="left:82px;top:150px;width:480px;height:18px;">EXPECTED EFFECTS · CONCLUSION</div>
 <div class="el fx fx-title" data-name="fx title" style="left:78px;top:172px;width:480px;height:84px;">기대효과</div>
