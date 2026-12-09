@@ -9,6 +9,6 @@
 - PPTX를 다시 변환하면 `index.html`이 새로 만들어지므로, 직접 고친 내용은 덮어써집니다. 변환 전에 서로 알려 주세요.
 - 변환: `python tools/build_html.py BYD.pptx <출력폴더>` (필요: `pip install lxml`)
 - 로컬 확인: `python -m http.server` 후 http://localhost:8000
-- 3·6번 슬라이드 단계별 등장(→로 원이 하나씩 채워짐)은 `python tools/add_steps.py index.html` 로 덧붙이며, `build_html.py`로 다시 변환했다면 변환 후 한 번 더 실행해야 합니다.
+- 2번(항목 강조)·3·6번 슬라이드 단계별 등장(→로 원이 하나씩 채워짐)은 `python tools/add_steps.py index.html` 로 덧붙이며, `build_html.py`로 다시 변환했다면 변환 후 한 번 더 실행해야 합니다.
 - 14번째 슬라이드(캠페인 흐름 다이어그램)는 `python tools/flow_slide.py index.html` 로 만들었으며, 변환 후 다시 적용해야 합니다.
 - 브랜치를 만들어 수정하고 Pull Request로 합치는 것을 권장합니다.

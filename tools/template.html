@@ -57,7 +57,7 @@ body.fs #strip{display:none}
 <div id="viewport"><div id="frame"><div id="deck">
 <!--SLIDES-->
 </div></div></div>
-<div id="strip"><button class="ctl" id="prev">◀</button><div id="thumbs"></div><button class="ctl" id="next">▶</button><span id="pg">1 / __N__</span><button class="ctl" id="fsb">전체화면 (F5)</button></div>
+<div id="strip"><button class="ctl" id="prev">◀</button><div id="thumbs"></div><button class="ctl" id="next">▶</button><span id="pg">1 / __N__</span><button class="ctl" id="fsb" title="F5: 처음부터 전체화면 · Shift+F5: 현재 슬라이드부터 · Ctrl+F5: 강력 새로고침">전체화면 (F5)</button></div>
 <div id="toast"></div>
 <script>
 const N=__N__,all=[...document.querySelectorAll('.slide')],deck=document.getElementById('deck'),frame=document.getElementById('frame');
@@ -88,6 +88,7 @@ function go(n){
   document.getElementById('bar').style.width=((cur+1)/N*100)+'%';
   history.replaceState(null,'','#'+(cur+1));
 }
+function enterFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{})}
 function toggleFS(){
   if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
   else document.exitFullscreen();
@@ -98,7 +99,7 @@ document.addEventListener('fullscreenchange',()=>{
 });
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 document.addEventListener('keydown',e=>{
-  if(e.key==='F5'){e.preventDefault();toggleFS();return}
+  if(e.key==='F5'){if(e.ctrlKey||e.metaKey)return;e.preventDefault();if(!e.shiftKey)go(0);enterFS();return}
   if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();go(cur+1)}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='ArrowUp'){e.preventDefault();go(cur-1)}
   else if(e.key==='Home')go(0);
