@@ -8,7 +8,9 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#000;overflow:hidden;color:#fff;font-family:Pretendard,'Malgun Gothic',sans-serif}
-#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#viewport{position:fixed;left:0;right:0;top:0;bottom:var(--strip,0px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+:root{--strip:116px}
+body.fs{--strip:0px}
 #frame{position:relative;overflow:hidden}                 /* 화면에 맞춘 크기 (JS) */
 #deck{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0}
 .slide{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .35s}
@@ -20,12 +22,18 @@ html,body{height:100%;background:#000;overflow:hidden;color:#fff;font-family:Pre
 .tbl{border-collapse:collapse;table-layout:fixed;border-spacing:0}
 .tbl td{overflow:hidden}
 .media{object-fit:cover;background:#000}
-#ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.75));z-index:30;transition:opacity .3s}
-#ui button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:14px}
-#ui button:hover{background:rgba(95,216,255,.35)}
-#ui span{font-size:14px;min-width:70px;text-align:center}
-#ui small{color:#9fb;opacity:.8;font-size:12px}
-body.fs #ui{opacity:0;pointer-events:none}
+#strip{position:fixed;left:0;right:0;bottom:0;height:var(--strip);display:flex;align-items:center;gap:10px;padding:0 12px;background:#0b0d12;border-top:1px solid rgba(255,255,255,.12);z-index:30}
+body.fs #strip{display:none}
+#thumbs{flex:1;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:10px 4px;scrollbar-width:thin;scrollbar-color:#345 transparent}
+.th{position:relative;flex:0 0 auto;width:144px;height:81px;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:#000;opacity:.6;transition:opacity .2s,border-color .2s,transform .2s}
+.th:hover{opacity:1;transform:translateY(-2px)}
+.th.on{opacity:1;border-color:#5fd8ff;box-shadow:0 0 12px rgba(95,216,255,.5)}
+.th .mini{position:absolute;left:0;top:0;width:1440px;height:810px;transform:scale(.1);transform-origin:0 0;pointer-events:none}
+.th .mini .slide{opacity:1;visibility:visible;transition:none}
+.th b{position:absolute;left:4px;bottom:3px;font-size:11px;font-weight:600;background:rgba(0,0,0,.65);padding:1px 6px;border-radius:8px}
+.ctl{flex:0 0 auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:14px}
+.ctl:hover{background:rgba(95,216,255,.35)}
+#pg{font-size:13px;min-width:56px;text-align:center;color:#cde}
 #bar{position:fixed;left:0;top:0;height:3px;background:#5fd8ff;z-index:40;transition:width .3s}
 #toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);border:1px solid #5fd8ff;padding:8px 18px;border-radius:20px;font-size:14px;z-index:50;opacity:0;transition:opacity .4s;pointer-events:none}
 #toast.on{opacity:1}
@@ -305,18 +313,28 @@ body.fs #ui{opacity:0;pointer-events:none}
 <div class="el txt" data-name="TextBox 7" style="left:8.0px;top:70.0px;width:318.0px;height:26.0px;padding:0.96px 0.0px 0.96px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:17.41px;letter-spacing:8px;color:rgba(255,255,255,0.59);">Behind Your Drive</span></p></div>
 </section>
 </div></div></div>
-<div id="ui"><button id="prev">◀ 이전</button><span id="pg">1 / 19</span><button id="next">다음 ▶</button><button id="fsb">전체화면 (F5)</button><small>← → 키로 이동</small></div>
+<div id="strip"><button class="ctl" id="prev">◀</button><div id="thumbs"></div><button class="ctl" id="next">▶</button><span id="pg">1 / 19</span><button class="ctl" id="fsb">전체화면 (F5)</button></div>
 <div id="toast"></div>
 <script>
 const N=19,all=[...document.querySelectorAll('.slide')],deck=document.getElementById('deck'),frame=document.getElementById('frame');
 let cur=0;
+const thumbs=document.getElementById('thumbs');
+all.forEach((s,i)=>{
+  const th=document.createElement('div');th.className='th';th.title=`${i+1}번 슬라이드`;
+  const m=document.createElement('div');m.className='mini';const c=s.cloneNode(true);c.removeAttribute('id');
+  c.querySelectorAll('video').forEach(v=>{const im=document.createElement('img');im.src=v.poster;im.className='el pic';im.setAttribute('style',v.getAttribute('style'));v.replaceWith(im)});
+  m.appendChild(c);th.appendChild(m);th.insertAdjacentHTML('beforeend',`<b>${i+1}</b>`);
+  th.onclick=()=>go(i);thumbs.appendChild(th);
+});
 function fit(){
-  const k=Math.min(innerWidth/1440,innerHeight/810);
+  const sh=document.body.classList.contains('fs')?0:116,k=Math.min(innerWidth/1440,(innerHeight-sh)/810);
   deck.style.transform=`scale(${k})`;frame.style.width=1440*k+'px';frame.style.height=810*k+'px';
 }
 function go(n){
   cur=Math.max(0,Math.min(N-1,n));
   all.forEach((s,i)=>{s.classList.toggle('active',i===cur);if(i!==cur)s.querySelectorAll('video').forEach(v=>v.pause())});
+  [...thumbs.children].forEach((e,i)=>e.classList.toggle('on',i===cur));
+  thumbs.children[cur].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
   document.getElementById('pg').textContent=`${cur+1} / ${N}`;
   document.getElementById('bar').style.width=((cur+1)/N*100)+'%';
   history.replaceState(null,'','#'+(cur+1));
