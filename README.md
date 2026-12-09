@@ -1,0 +1,12 @@
+# Behind Your Drive – 2027 Family Fit Studio (BYD 슬라이드)
+
+- 보기: https://cyhportfolio.github.io/byd-slides/
+- `index.html` + `assets/` : 배포되는 슬라이드 (GitHub Pages, `main` 브랜치 루트)
+- `tools/` : PPTX → HTML 변환 스크립트 (`build_html.py`, `template.html`, `overrides/`)
+
+## 작업 방법
+- 화면/동작 수정: `tools/template.html`(공통 UI·스타일) 또는 `index.html` 직접 수정
+- PPTX를 다시 변환하면 `index.html`이 새로 만들어지므로, 직접 고친 내용은 덮어써집니다. 변환 전에 서로 알려 주세요.
+- 변환: `python tools/build_html.py BYD.pptx <출력폴더>` (필요: `pip install lxml`)
+- 로컬 확인: `python -m http.server` 후 http://localhost:8000
+- 브랜치를 만들어 수정하고 Pull Request로 합치는 것을 권장합니다.
