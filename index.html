@@ -58,6 +58,25 @@ body.fs{--strip:0px}
 .s9ic{margin-top:20px;width:98px;height:98px;border:2px solid;border-radius:50%;background:#0b0f14;display:flex;align-items:center;justify-content:center}
 .s9t{margin-top:30px;font-size:25px;font-weight:500}
 .s9d{margin-top:16px;font-size:19.5px;font-weight:300;line-height:1.55;color:rgba(255,255,255,.82)}
+.fnbtn{position:absolute;top:196px;width:150px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;cursor:pointer;user-select:none;border:1.5px solid rgba(95,216,255,.45);color:rgba(255,255,255,.75);background:rgba(255,255,255,.05);transition:background .25s,color .25s,box-shadow .25s,transform .15s}
+.fnbtn:hover{background:rgba(95,216,255,.18);color:#fff}
+.fnbtn:active{transform:scale(.97)}
+.fnbtn.on{background:linear-gradient(90deg,#3d84ff,#2fc8ff);border-color:transparent;color:#fff;box-shadow:0 0 22px rgba(61,132,255,.55)}
+.fngrp{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .3s}
+.slide[data-mode="online"] .fngrp[data-mode="online"],.slide[data-mode="offline"] .fngrp[data-mode="offline"]{opacity:1}
+.fnconn{position:absolute}
+.fnlabel{position:absolute;display:flex;align-items:center;justify-content:flex-end;font-size:22px;font-weight:300;color:rgba(255,255,255,.82)}
+.fnbar{position:absolute;background:#3d84ff;border-radius:2px;transform-origin:center}
+.fnnum{position:absolute;display:flex;align-items:center;font-size:24px;font-weight:500;color:#fff;white-space:nowrap}
+.fnnum.in{justify-content:center}
+.fnnum.out{color:rgba(255,255,255,.8)}
+.fnsub{margin-left:14px;font-size:20px;font-weight:300;color:rgba(255,255,255,.7)}
+.slide.active[data-mode="online"] .fngrp[data-mode="online"] .fnbar,.slide.active[data-mode="offline"] .fngrp[data-mode="offline"] .fnbar{animation:fnGrow .7s ease-out both}
+.slide.active[data-mode="online"] .fngrp[data-mode="online"] .fnnum,.slide.active[data-mode="offline"] .fngrp[data-mode="offline"] .fnnum,
+.slide.active[data-mode="online"] .fngrp[data-mode="online"] .fnlabel,.slide.active[data-mode="offline"] .fngrp[data-mode="offline"] .fnlabel,
+.slide.active[data-mode="online"] .fngrp[data-mode="online"] .fnconn polygon,.slide.active[data-mode="offline"] .fngrp[data-mode="offline"] .fnconn polygon{animation:fnFade .5s ease-out both}
+@keyframes fnGrow{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes fnFade{from{opacity:0}to{opacity:1}}
 #strip{position:fixed;left:0;right:0;bottom:0;height:var(--strip);display:flex;align-items:center;gap:10px;padding:0 12px;background:#0b0d12;border-top:1px solid rgba(255,255,255,.12);z-index:30}
 body.fs #strip{display:none}
 #thumbs{cursor:grab;user-select:none;flex:1;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:10px 4px;scrollbar-width:thin;scrollbar-color:#345 transparent}
@@ -347,6 +366,15 @@ body.fs #strip{display:none}
   if(sl.classList.contains('active'))play();
 })();
 </script></section>
+<section class="slide" id="sF" data-mode="online" style="background:#000000">
+<img class="el pic" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;" src="assets/image116.png" alt="" draggable="false">
+<div class="el txt flowtitle" data-name="FunnelTitle" style="left:0px;top:92px;width:1440px;height:74px;justify-content:center;"><p style="text-align:center;line-height:1.2"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:52px;background:linear-gradient(90deg,#5aa9ff,#62dcff);-webkit-background-clip:text;background-clip:text;color:transparent;">캠페인 퍼널</span></p></div>
+<div class="el fnbtn on" data-mode="online" style="left:570px">온라인</div><div class="el fnbtn" data-mode="offline" style="left:730px">오프라인</div>
+<div class="fngrp" data-mode="online"><svg class="fnconn" style="left:0px;top:0px;width:1440px;height:810px" viewBox="0 0 1440 810"><polygon points="380.0,396.0 1280.0,396.0 875.0,416.0 785.0,416.0" fill="rgba(74,158,255,.24)" style="animation-delay:0.30s"/><polygon points="785.0,468.0 875.0,468.0 841.2,488.0 818.8,488.0" fill="rgba(74,158,255,.24)" style="animation-delay:0.42s"/><polygon points="818.8,540.0 841.2,540.0 832.2,560.0 827.8,560.0" fill="rgba(74,158,255,.24)" style="animation-delay:0.54s"/></svg><div class="fnlabel" style="left:60px;top:344.0px;width:270px;height:52px;animation-delay:0.00s">랜딩 방문</div><div class="fnbar" style="left:380.0px;top:344.0px;width:900.0px;height:52px;animation-delay:0.00s"></div><div class="fnnum in" style="left:380.0px;top:344.0px;width:900.0px;height:52px;animation-delay:0.25s">150,000</div><div class="fnlabel" style="left:60px;top:416.0px;width:270px;height:52px;animation-delay:0.12s">시승 버튼 클릭</div><div class="fnbar" style="left:785.0px;top:416.0px;width:90.0px;height:52px;animation-delay:0.12s"></div><div class="fnnum in" style="left:785.0px;top:416.0px;width:90.0px;height:52px;animation-delay:0.37s">15,000</div><div class="fnlabel" style="left:60px;top:488.0px;width:270px;height:52px;animation-delay:0.24s">폼 작성 시작</div><div class="fnbar" style="left:818.8px;top:488.0px;width:22.5px;height:52px;animation-delay:0.24s"></div><div class="fnnum out" style="left:855.2px;top:488.0px;height:52px;animation-delay:0.49s">3,750</div><div class="fnlabel" style="left:60px;top:560.0px;width:270px;height:52px;animation-delay:0.36s">시승 신청 완료</div><div class="fnbar" style="left:827.8px;top:560.0px;width:4.5px;height:52px;animation-delay:0.36s"></div><div class="fnnum out" style="left:846.2px;top:560.0px;height:52px;animation-delay:0.61s">750</div></div>
+<div class="fngrp" data-mode="offline"><svg class="fnconn" style="left:0px;top:0px;width:1440px;height:810px" viewBox="0 0 1440 810"><polygon points="380.0,324.0 1280.0,324.0 875.0,344.0 785.0,344.0" fill="rgba(74,158,255,.24)" style="animation-delay:0.30s"/><polygon points="785.0,396.0 875.0,396.0 857.0,416.0 803.0,416.0" fill="rgba(74,158,255,.24)" style="animation-delay:0.42s"/><polygon points="803.0,468.0 857.0,468.0 843.5,488.0 816.5,488.0" fill="rgba(74,158,255,.24)" style="animation-delay:0.54s"/><polygon points="816.5,540.0 843.5,540.0 849.5,560.0 810.5,560.0" fill="rgba(255,159,64,.30)" style="animation-delay:0.66s"/><polygon points="810.5,612.0 849.5,612.0 831.0,632.0 829.0,632.0" fill="rgba(74,158,255,.24)" style="animation-delay:0.78s"/></svg><div class="fnlabel" style="left:60px;top:272.0px;width:270px;height:52px;animation-delay:0.00s">랜딩 방문</div><div class="fnbar" style="left:380.0px;top:272.0px;width:900.0px;height:52px;animation-delay:0.00s"></div><div class="fnnum in" style="left:380.0px;top:272.0px;width:900.0px;height:52px;animation-delay:0.25s">150,000</div><div class="fnlabel" style="left:60px;top:344.0px;width:270px;height:52px;animation-delay:0.12s">팝업 버튼 클릭</div><div class="fnbar" style="left:785.0px;top:344.0px;width:90.0px;height:52px;animation-delay:0.12s"></div><div class="fnnum in" style="left:785.0px;top:344.0px;width:90.0px;height:52px;animation-delay:0.37s">15,000</div><div class="fnlabel" style="left:60px;top:416.0px;width:270px;height:52px;animation-delay:0.24s">예약 작성 시작</div><div class="fnbar" style="left:803.0px;top:416.0px;width:54.0px;height:52px;animation-delay:0.24s"></div><div class="fnnum out" style="left:871.0px;top:416.0px;height:52px;animation-delay:0.49s">9,000</div><div class="fnlabel" style="left:60px;top:488.0px;width:270px;height:52px;animation-delay:0.36s">팝업 예약 완료</div><div class="fnbar" style="left:816.5px;top:488.0px;width:27.0px;height:52px;animation-delay:0.36s"></div><div class="fnnum out" style="left:857.5px;top:488.0px;height:52px;animation-delay:0.61s">4,500</div><div class="fnlabel" style="left:60px;top:560.0px;width:270px;height:52px;animation-delay:0.48s">팝업 방문</div><div class="fnbar" style="left:810.5px;top:560.0px;width:16.2px;height:52px;animation-delay:0.48s"></div><div class="fnbar" style="left:826.7px;top:560.0px;width:22.8px;height:52px;background:#ff9f40;animation-delay:0.48s"></div><div class="fnnum out" style="left:863.5px;top:560.0px;height:52px;animation-delay:0.73s">6,500<span class="fnsub">(예약 2,700 + 예약 없음 3,800)</span></div><div class="fnlabel" style="left:60px;top:632.0px;width:270px;height:52px;animation-delay:0.60s">현장 시승 신청</div><div class="fnbar" style="left:829.0px;top:632.0px;width:2.0px;height:52px;animation-delay:0.60s"></div><div class="fnnum out" style="left:845.0px;top:632.0px;height:52px;animation-delay:0.85s">195</div></div>
+<div class="el txt" data-name="TextBox 26" style="left:22.0px;top:37.0px;width:37.0px;height:30.0px;padding:0.88px 0.0px 0.88px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16px;color:#ffffff;">04</span></p></div>
+<div class="el txt" data-name="TextBox 27" style="left:8.0px;top:70.0px;width:318.0px;height:26.0px;padding:0.96px 0.0px 0.96px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:17.41px;letter-spacing:8px;color:rgba(255,255,255,0.59);">Behind Your Drive</span></p></div>
+</section>
 <section class="slide" id="s16" style="background:#ffffff">
 <img class="el pic" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;" src="assets/image144.png" alt="" draggable="false">
 <img class="el pic" data-name="Picture 3" style="left:371.0px;top:285.0px;width:699.0px;height:56.0px;" src="assets/image145.png" alt="" draggable="false">
@@ -459,7 +487,7 @@ body.fs #strip{display:none}
 <div id="strip"><button class="ctl" id="prev">◀</button><div id="thumbs"></div><button class="ctl" id="next">▶</button><span id="pg">1 / 19</span><button class="ctl" id="fsb" title="F5: 처음부터 전체화면 · Shift+F5: 현재 슬라이드부터 · Ctrl+F5: 강력 새로고침">전체화면 (F5)</button></div>
 <div id="toast"></div>
 <script>
-const N=19,all=[...document.querySelectorAll('.slide')],deck=document.getElementById('deck'),frame=document.getElementById('frame');
+const all=[...document.querySelectorAll('.slide')],N=all.length,deck=document.getElementById('deck'),frame=document.getElementById('frame');
 let cur=0;
 const thumbs=document.getElementById('thumbs');
 let dragged=false,dn=false,sx=0,sl=0;
@@ -513,6 +541,7 @@ document.addEventListener('keydown',e=>{
 document.getElementById('prev').onclick=prev;
 document.getElementById('next').onclick=next;
 document.getElementById('fsb').onclick=toggleFS;
+document.querySelectorAll('.fnbtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const sec=b.closest('.slide');sec.dataset.mode=b.dataset.mode;sec.querySelectorAll('.fnbtn').forEach(x=>x.classList.toggle('on',x===b))}));
 addEventListener('resize',fit);fit();
 go((parseInt(location.hash.slice(1))||1)-1);
 </script>

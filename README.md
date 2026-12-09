@@ -12,4 +12,5 @@
 - 2번(항목 강조)·3·6번 슬라이드 단계별 등장(→로 원이 하나씩 채워짐)은 `python tools/add_steps.py index.html` 로 덧붙이며, `build_html.py`로 다시 변환했다면 변환 후 한 번 더 실행해야 합니다.
 - 14번째 슬라이드(캠페인 흐름 다이어그램)는 `python tools/flow_slide.py index.html` 로 만들었으며, 변환 후 다시 적용해야 합니다.
 - 9번 슬라이드(STEP 1~4 순서 카드)는 `python tools/slide9_flow.py index.html` 로 만들었으며, 변환 후 다시 적용해야 합니다.
+- 15번 슬라이드(캠페인 퍼널, 온라인/오프라인 전환 버튼)는 `python tools/funnel_slide.py index.html` 로 만들었으며, 변환 후 다시 적용해야 합니다.
 - 브랜치를 만들어 수정하고 Pull Request로 합치는 것을 권장합니다.
