@@ -36,6 +36,23 @@ body.fs{--strip:0px}
 @media (prefers-reduced-motion:reduce){.wv{animation:none}}
 .stepfill{opacity:0;transition:opacity .5s ease}.stepfill.on{opacity:1}
 [data-stext] span{transition:color .5s ease}[data-stext].on span{color:rgba(0,0,0,.92)!important}
+[data-grp]{transition:opacity .45s ease,filter .45s ease,text-shadow .45s ease}
+.slide[data-hl="1"] [data-grp]:not([data-grp="1"]){opacity:.28!important;filter:grayscale(.5)}
+.slide[data-hl="1"] [data-grp="1"].pic{filter:drop-shadow(0 0 14px rgba(95,216,255,.85)) brightness(1.35)}
+.slide[data-hl="1"] [data-grp="1"].panel{opacity:.65!important}
+.slide[data-hl="1"] [data-grp="1"].txt{text-shadow:0 0 14px rgba(95,216,255,.9)}
+.slide[data-hl="2"] [data-grp]:not([data-grp="2"]){opacity:.28!important;filter:grayscale(.5)}
+.slide[data-hl="2"] [data-grp="2"].pic{filter:drop-shadow(0 0 14px rgba(95,216,255,.85)) brightness(1.35)}
+.slide[data-hl="2"] [data-grp="2"].panel{opacity:.65!important}
+.slide[data-hl="2"] [data-grp="2"].txt{text-shadow:0 0 14px rgba(95,216,255,.9)}
+.slide[data-hl="3"] [data-grp]:not([data-grp="3"]){opacity:.28!important;filter:grayscale(.5)}
+.slide[data-hl="3"] [data-grp="3"].pic{filter:drop-shadow(0 0 14px rgba(95,216,255,.85)) brightness(1.35)}
+.slide[data-hl="3"] [data-grp="3"].panel{opacity:.65!important}
+.slide[data-hl="3"] [data-grp="3"].txt{text-shadow:0 0 14px rgba(95,216,255,.9)}
+.slide[data-hl="4"] [data-grp]:not([data-grp="4"]){opacity:.28!important;filter:grayscale(.5)}
+.slide[data-hl="4"] [data-grp="4"].pic{filter:drop-shadow(0 0 14px rgba(95,216,255,.85)) brightness(1.35)}
+.slide[data-hl="4"] [data-grp="4"].panel{opacity:.65!important}
+.slide[data-hl="4"] [data-grp="4"].txt{text-shadow:0 0 14px rgba(95,216,255,.9)}
 #strip{position:fixed;left:0;right:0;bottom:0;height:var(--strip);display:flex;align-items:center;gap:10px;padding:0 12px;background:#0b0d12;border-top:1px solid rgba(255,255,255,.12);z-index:30}
 body.fs #strip{display:none}
 #thumbs{cursor:grab;user-select:none;flex:1;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:10px 4px;scrollbar-width:thin;scrollbar-color:#345 transparent}
@@ -66,32 +83,32 @@ body.fs #strip{display:none}
 <img class="el pic" data-name="Picture 7" style="left:710.0px;top:301.0px;width:731.0px;height:510.0px;" src="assets/image3.png" alt="" draggable="false">
 <div class="el txt" data-name="TextBox 8" style="left:23.0px;top:318.0px;width:555.0px;height:65.0px;padding:2.5px 0.0px 2.5px 0.0px;justify-content:center;text-shadow:1.61px 1.61px 0.00px #000;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:45.5px;color:rgba(124,244,250,0.59);">2027 Family Fit Studio</span></p></div>
 </section>
-<section class="slide" id="s2" style="background:#000000">
+<section class="slide" id="s2" data-steps="4" style="background:#000000">
 <img class="el pic wv wv1" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;opacity:0.81;" src="assets/image4.png" alt="" draggable="false">
 <img class="el pic wv wv2" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;opacity:0.81;" src="assets/image4.png" alt="" draggable="false">
 <img class="el pic wv wv3" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;opacity:0.81;" src="assets/image4.png" alt="" draggable="false">
 <img class="el pic wv wv4" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;opacity:0.81;" src="assets/image4.png" alt="" draggable="false">
 <img class="el pic" data-name="Picture 3" style="left:559.0px;top:134.0px;width:299.0px;height:66.0px;" src="assets/image5.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 4" style="left:108.0px;top:389.0px;width:222.0px;height:312.0px;transform:rotate(270deg);opacity:0.23;" src="assets/image6.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 5" style="left:54.0px;top:456.0px;width:70.0px;height:198.0px;" src="assets/image8.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 6" style="left:135.0px;top:467.0px;width:227.0px;height:30.0px;opacity:0.73;" src="assets/image9.png" alt="" draggable="false">
-<div class="el txt" data-name="TextBox 7" style="left:148.0px;top:513.0px;width:232.0px;height:84.0px;padding:0.0px 0.0px 0.0px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.633"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:17.48px;color:#ffffff;">- 프로젝트 소개
+<img class="el pic panel" data-grp="1" data-name="Picture 4" style="left:108.0px;top:389.0px;width:222.0px;height:312.0px;transform:rotate(270deg);opacity:0.23;" src="assets/image6.png" alt="" draggable="false">
+<img class="el pic" data-grp="1" data-name="Picture 5" style="left:54.0px;top:456.0px;width:70.0px;height:198.0px;" src="assets/image8.png" alt="" draggable="false">
+<img class="el pic" data-grp="1" data-name="Picture 6" style="left:135.0px;top:467.0px;width:227.0px;height:30.0px;opacity:0.73;" src="assets/image9.png" alt="" draggable="false">
+<div class="el txt" data-grp="1" data-name="TextBox 7" style="left:148.0px;top:513.0px;width:232.0px;height:84.0px;padding:0.0px 0.0px 0.0px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.633"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:17.48px;color:#ffffff;">- 프로젝트 소개
 - 시장 및 브랜드 분석
    (3C, PESTEL)</span></p></div>
-<img class="el pic" data-name="Picture 8" style="left:431.0px;top:377.0px;width:222.0px;height:337.0px;transform:rotate(270deg);opacity:0.23;" src="assets/image10.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 9" style="left:387.0px;top:458.0px;width:88.0px;height:195.0px;" src="assets/image12.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 10" style="left:481.0px;top:467.0px;width:179.0px;height:30.0px;opacity:0.73;" src="assets/image13.png" alt="" draggable="false">
-<div class="el txt" data-name="TextBox 11" style="left:481.0px;top:529.0px;width:234.0px;height:53.0px;padding:0.0px 0.0px 0.0px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.633"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16.56px;color:#ffffff;">- 핵심 문제 정의</span></p><p style="text-align:left;line-height:1.633"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16.56px;color:#ffffff;">- 타깃 페르소나 (고객 인사이트)</span></p></div>
-<img class="el pic" data-name="Picture 12" style="left:767.0px;top:375.0px;width:222.0px;height:341.0px;transform:rotate(270deg);opacity:0.23;" src="assets/image14.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 13" style="left:722.0px;top:464.0px;width:82.0px;height:182.0px;" src="assets/image16.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 14" style="left:810.0px;top:467.0px;width:173.0px;height:30.0px;opacity:0.73;" src="assets/image17.png" alt="" draggable="false">
-<div class="el txt" data-name="TextBox 15" style="left:802.0px;top:515.0px;width:255.0px;height:80.0px;padding:0.0px 0.0px 0.0px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.633"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16.56px;color:#ffffff;">- 광고 콘텐츠 기획 및 제작
+<img class="el pic panel" data-grp="2" data-name="Picture 8" style="left:431.0px;top:377.0px;width:222.0px;height:337.0px;transform:rotate(270deg);opacity:0.23;" src="assets/image10.png" alt="" draggable="false">
+<img class="el pic" data-grp="2" data-name="Picture 9" style="left:387.0px;top:458.0px;width:88.0px;height:195.0px;" src="assets/image12.png" alt="" draggable="false">
+<img class="el pic" data-grp="2" data-name="Picture 10" style="left:481.0px;top:467.0px;width:179.0px;height:30.0px;opacity:0.73;" src="assets/image13.png" alt="" draggable="false">
+<div class="el txt" data-grp="2" data-name="TextBox 11" style="left:481.0px;top:529.0px;width:234.0px;height:53.0px;padding:0.0px 0.0px 0.0px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.633"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16.56px;color:#ffffff;">- 핵심 문제 정의</span></p><p style="text-align:left;line-height:1.633"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16.56px;color:#ffffff;">- 타깃 페르소나 (고객 인사이트)</span></p></div>
+<img class="el pic panel" data-grp="3" data-name="Picture 12" style="left:767.0px;top:375.0px;width:222.0px;height:341.0px;transform:rotate(270deg);opacity:0.23;" src="assets/image14.png" alt="" draggable="false">
+<img class="el pic" data-grp="3" data-name="Picture 13" style="left:722.0px;top:464.0px;width:82.0px;height:182.0px;" src="assets/image16.png" alt="" draggable="false">
+<img class="el pic" data-grp="3" data-name="Picture 14" style="left:810.0px;top:467.0px;width:173.0px;height:30.0px;opacity:0.73;" src="assets/image17.png" alt="" draggable="false">
+<div class="el txt" data-grp="3" data-name="TextBox 15" style="left:802.0px;top:515.0px;width:255.0px;height:80.0px;padding:0.0px 0.0px 0.0px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.633"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16.56px;color:#ffffff;">- 광고 콘텐츠 기획 및 제작
 - 오프라인 팝업 및 프로모션
 - 고객 여정 설계</span></p></div>
-<img class="el pic" data-name="Picture 16" style="left:1103.0px;top:378.0px;width:222.0px;height:335.0px;transform:rotate(270deg);opacity:0.23;" src="assets/image18.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 17" style="left:1064.0px;top:457.0px;width:77.0px;height:197.0px;" src="assets/image20.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 18" style="left:1151.0px;top:467.0px;width:179.0px;height:30.0px;opacity:0.73;" src="assets/image21.png" alt="" draggable="false">
-<div class="el txt" data-name="TextBox 19" style="left:1144.0px;top:502.0px;width:231.0px;height:107.0px;padding:0.0px 0.0px 0.0px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.633"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16.56px;color:#ffffff;">- KPI·목표 지표·대시보드
+<img class="el pic panel" data-grp="4" data-name="Picture 16" style="left:1103.0px;top:378.0px;width:222.0px;height:335.0px;transform:rotate(270deg);opacity:0.23;" src="assets/image18.png" alt="" draggable="false">
+<img class="el pic" data-grp="4" data-name="Picture 17" style="left:1064.0px;top:457.0px;width:77.0px;height:197.0px;" src="assets/image20.png" alt="" draggable="false">
+<img class="el pic" data-grp="4" data-name="Picture 18" style="left:1151.0px;top:467.0px;width:179.0px;height:30.0px;opacity:0.73;" src="assets/image21.png" alt="" draggable="false">
+<div class="el txt" data-grp="4" data-name="TextBox 19" style="left:1144.0px;top:502.0px;width:231.0px;height:107.0px;padding:0.0px 0.0px 0.0px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.633"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16.56px;color:#ffffff;">- KPI·목표 지표·대시보드
 - 랜딩페이지·채널·CRM
 - 가설과 검증 계획
 - 기대효과 및 결론</span></p></div>
@@ -440,7 +457,7 @@ body.fs #strip{display:none}
 <div class="el txt" data-name="TextBox 11" style="left:22.0px;top:37.0px;width:37.0px;height:30.0px;padding:0.88px 0.0px 0.88px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16px;color:#ffffff;">04</span></p></div>
 </section>
 </div></div></div>
-<div id="strip"><button class="ctl" id="prev">◀</button><div id="thumbs"></div><button class="ctl" id="next">▶</button><span id="pg">1 / 19</span><button class="ctl" id="fsb">전체화면 (F5)</button></div>
+<div id="strip"><button class="ctl" id="prev">◀</button><div id="thumbs"></div><button class="ctl" id="next">▶</button><span id="pg">1 / 19</span><button class="ctl" id="fsb" title="F5: 처음부터 전체화면 · Shift+F5: 현재 슬라이드부터 · Ctrl+F5: 강력 새로고침">전체화면 (F5)</button></div>
 <div id="toast"></div>
 <script>
 const N=19,all=[...document.querySelectorAll('.slide')],deck=document.getElementById('deck'),frame=document.getElementById('frame');
@@ -473,10 +490,11 @@ function _go(n){
 }
 let step=0;
 const stepsOf=i=>+all[i].dataset.steps||0;
-function applyStep(){const e=all[cur];e.querySelectorAll('[data-fill]').forEach(x=>x.classList.toggle('on',+x.dataset.fill===step));e.querySelectorAll('[data-stext]').forEach(x=>x.classList.toggle('on',+x.dataset.stext===step))}
+function applyStep(){const e=all[cur];e.dataset.hl=step;e.querySelectorAll('[data-fill]').forEach(x=>x.classList.toggle('on',+x.dataset.fill===step));e.querySelectorAll('[data-stext]').forEach(x=>x.classList.toggle('on',+x.dataset.stext===step))}
 function go(n,back){_go(n);step=back?stepsOf(cur):0;applyStep()}
 function next(){if(step<stepsOf(cur)){step++;applyStep()}else go(cur+1)}
 function prev(){if(step>0){step--;applyStep()}else go(cur-1,true)}
+function enterFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{})}
 function toggleFS(){
   if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
   else document.exitFullscreen();
@@ -487,7 +505,7 @@ document.addEventListener('fullscreenchange',()=>{
 });
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 document.addEventListener('keydown',e=>{
-  if(e.key==='F5'){e.preventDefault();toggleFS();return}
+  if(e.key==='F5'){if(e.ctrlKey||e.metaKey)return;e.preventDefault();if(!e.shiftKey)go(0);enterFS();return}
   if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();next()}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='ArrowUp'){e.preventDefault();prev()}
   else if(e.key==='Home')go(0);
