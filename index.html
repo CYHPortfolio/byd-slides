@@ -58,9 +58,7 @@ body.fs{--strip:0px}
 .s9ic{margin-top:20px;width:98px;height:98px;border:2px solid;border-radius:50%;background:#0b0f14;display:flex;align-items:center;justify-content:center}
 .s9t{margin-top:30px;font-size:25px;font-weight:500}
 .s9d{margin-top:16px;font-size:19.5px;font-weight:300;line-height:1.55;color:rgba(255,255,255,.82)}
-.fnbtn{position:absolute;top:196px;width:150px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;cursor:pointer;user-select:none;border:1.5px solid rgba(95,216,255,.45);color:rgba(255,255,255,.75);background:rgba(255,255,255,.05);transition:background .25s,color .25s,box-shadow .25s,transform .15s}
-.fnbtn:hover{background:rgba(95,216,255,.18);color:#fff}
-.fnbtn:active{transform:scale(.97)}
+.fnbtn{position:absolute;top:196px;width:150px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;pointer-events:none;user-select:none;border:1.5px solid rgba(95,216,255,.45);color:rgba(255,255,255,.75);background:rgba(255,255,255,.05);transition:background .25s,color .25s,box-shadow .25s,transform .15s}
 .fnbtn.on{background:linear-gradient(90deg,#3d84ff,#2fc8ff);border-color:transparent;color:#fff;box-shadow:0 0 22px rgba(61,132,255,.55)}
 .fngrp{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .3s}
 .slide[data-mode="online"] .fngrp[data-mode="online"],.slide[data-mode="offline"] .fngrp[data-mode="offline"]{opacity:1}
@@ -288,40 +286,24 @@ body.fs #strip{display:none}
 <div class="el txt" data-name="TextBox 26" style="left:22.0px;top:37.0px;width:37.0px;height:30.0px;padding:0.88px 0.0px 0.88px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16px;color:#ffffff;">03</span></p></div>
 <div class="el txt" data-name="TextBox 27" style="left:8.0px;top:70.0px;width:318.0px;height:26.0px;padding:0.96px 0.0px 0.96px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:17.41px;letter-spacing:8px;color:rgba(255,255,255,0.59);">Behind Your Drive</span></p></div>
 </section>
-<section class="slide" id="sL" data-mode="front" style="background:#000000">
+<section class="slide" id="sL" data-steps="1" data-mode="front" style="background:#000000">
 <img class="el pic" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;" src="assets/image65.png" alt="" draggable="false">
 <div class="el txt flowtitle" data-name="LeafletTitle" style="left:0px;top:92px;width:1440px;height:74px;justify-content:center;"><p style="text-align:center;line-height:1.2"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:52px;background:linear-gradient(90deg,#5aa9ff,#62dcff);-webkit-background-clip:text;background-clip:text;color:transparent;">팝업 리플렛</span></p></div>
 <div class="el fnbtn on" data-mode="front" style="left:570px;top:184px;height:44px;font-size:20px">앞면</div><div class="el fnbtn" data-mode="back" style="left:730px;top:184px;height:44px;font-size:20px">뒷면</div>
 <img class="lfimg back" src="assets/leaflet_back.png" alt="" draggable="false"><img class="lfimg front" src="assets/leaflet_front.png" alt="" draggable="false">
 <div class="el txt" data-name="TextBox 26" style="left:22.0px;top:37.0px;width:37.0px;height:30.0px;padding:0.88px 0.0px 0.88px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16px;color:#ffffff;">03</span></p></div>
 <div class="el txt" data-name="TextBox 27" style="left:8.0px;top:70.0px;width:318.0px;height:26.0px;padding:0.96px 0.0px 0.96px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:17.41px;letter-spacing:8px;color:rgba(255,255,255,0.59);">Behind Your Drive</span></p></div>
-</section>
-<section class="slide" id="s10" style="background:#ffffff">
-<img class="el pic" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;" src="assets/image93.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 3" style="left:408.0px;top:248.0px;width:295.0px;height:497.0px;opacity:0.35;" src="assets/image94.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 4" style="left:731.0px;top:251.0px;width:295.0px;height:497.0px;opacity:0.35;" src="assets/image96.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 5" style="left:1060.0px;top:251.0px;width:295.0px;height:497.0px;opacity:0.35;" src="assets/image98.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 6" style="left:479.0px;top:94.0px;width:482.0px;height:66.0px;" src="assets/image100.png" alt="" draggable="false">
-<img class="el pic" data-name="Picture 7" style="left:85.0px;top:248.0px;width:295.0px;height:497.0px;opacity:0.35;" src="assets/image101.png" alt="" draggable="false">
-<div class="el txt" data-name="TextBox 8" style="left:755.0px;top:435.0px;width:247.0px;height:121.0px;padding:3.21px 0.0px 3.21px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.135"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:200;font-size:24.7px;color:rgba(255,255,255,0.8);">상·중·하 버튼으로 신청 유도</span></p></div>
-<div class="el txt" data-name="TextBox 9" style="left:767.0px;top:384.0px;width:223.0px;height:51.0px;padding:1.72px 0.0px 1.72px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:500;font-size:31.2px;color:#ffffff;">CTA 클릭</span></p></div>
-<div class="el txt" data-name="TextBox 10" style="left:432.0px;top:435.0px;width:247.0px;height:121.0px;padding:3.21px 0.0px 3.21px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.135"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:200;font-size:24.7px;color:rgba(255,255,255,0.8);">차량 정보와 주행거리·유지비 콘텐츠 확인</span></p></div>
-<div class="el txt" data-name="TextBox 11" style="left:461.0px;top:384.0px;width:190.0px;height:51.0px;padding:1.72px 0.0px 1.72px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:500;font-size:31.2px;color:#ffffff;">랜딩 방문</span></p></div>
-<div class="el txt" data-name="TextBox 12" style="left:1078.0px;top:435.0px;width:247.0px;height:121.0px;padding:3.21px 0.0px 3.21px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.135"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:200;font-size:24.7px;color:rgba(255,255,255,0.8);">이름·연락처 입력으로 시승 신청 완료</span></p></div>
-<div class="el txt" data-name="TextBox 13" style="left:1106.0px;top:384.0px;width:190.0px;height:51.0px;padding:1.72px 0.0px 1.72px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:500;font-size:31.2px;color:#ffffff;">시승 신청</span></p></div>
-<div class="el txt" data-name="TextBox 14" style="left:109.0px;top:435.0px;width:247.0px;height:121.0px;padding:3.21px 0.0px 3.21px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.135"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:200;font-size:24.7px;color:rgba(255,255,255,0.8);">영상·SNS 광고로 관심을 만든다</span></p></div>
-<div class="el txt" data-name="TextBox 15" style="left:138.0px;top:384.0px;width:190.0px;height:51.0px;padding:1.72px 0.0px 1.72px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:500;font-size:31.2px;color:#ffffff;">광고 유입</span></p></div>
-<div class="el txt" data-name="TextBox 16" style="left:828.0px;top:350.0px;width:100.0px;height:38.0px;padding:1.29px 0.0px 1.29px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:200;font-size:23.4px;color:#60d9ff;">STEP 3</span></p></div>
-<div class="el txt" data-name="TextBox 17" style="left:159.0px;top:350.0px;width:147.0px;height:38.0px;padding:1.29px 0.0px 1.29px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:200;font-size:23.4px;color:#a58bff;">STEP 1</span></p></div>
-<div class="el txt" data-name="TextBox 18" style="left:440.0px;top:350.0px;width:232.0px;height:38.0px;padding:1.29px 0.0px 1.29px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:200;font-size:23.4px;color:#4c94ff;">STEP 2</span></p></div>
-<div class="el txt" data-name="TextBox 19" style="left:1114.0px;top:350.0px;width:174.0px;height:38.0px;padding:1.29px 0.0px 1.29px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:200;font-size:23.4px;color:#7cfac4;">STEP 4</span></p></div>
-<div class="el txt" data-name="TextBox 20" style="left:139.0px;top:592.0px;width:203.0px;height:35.0px;padding:2.7px 0.0px 2.7px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.135"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:20.8px;color:rgba(255,255,255,0.8);">측정: CTR·CPC</span></p></div>
-<div class="el txt" data-name="TextBox 21" style="left:462.0px;top:592.0px;width:203.0px;height:35.0px;padding:2.7px 0.0px 2.7px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.135"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:20.8px;color:rgba(255,255,255,0.8);">측정: 방문 수</span></p></div>
-<div class="el txt" data-name="TextBox 22" style="left:786.0px;top:592.0px;width:203.0px;height:35.0px;padding:2.7px 0.0px 2.7px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.135"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:20.8px;color:rgba(255,255,255,0.8);">측정: 클릭률</span></p></div>
-<div class="el txt" data-name="TextBox 23" style="left:1108.0px;top:592.0px;width:203.0px;height:35.0px;padding:2.7px 0.0px 2.7px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.135"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:20.8px;color:rgba(255,255,255,0.8);">측정: 전환율</span></p></div>
-<div class="el txt" data-name="TextBox 24" style="left:22.0px;top:37.0px;width:37.0px;height:30.0px;padding:0.88px 0.0px 0.88px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16px;color:#ffffff;">03</span></p></div>
-<div class="el txt" data-name="TextBox 25" style="left:8.0px;top:70.0px;width:318.0px;height:26.0px;padding:0.96px 0.0px 0.96px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:17.41px;letter-spacing:8px;color:rgba(255,255,255,0.59);">Behind Your Drive</span></p></div>
-<div class="el txt" data-name="TextBox 26" style="left:465.0px;top:158.0px;width:518.0px;height:38.0px;padding:0.0px 0.0px 0.0px 0.0px;justify-content:flex-start;"><p style="text-align:center;line-height:1.394"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:25.5px;color:#ffffff;">광고 유입부터 시승 신청까지 한 번에 이어지는 동선</span></p></div>
+<script>
+/* 리플렛: '다음'을 누르면 앞면 → 뒷면, '이전'이면 다시 앞면 */
+(function(){
+  var sl=document.currentScript.closest('section');
+  new MutationObserver(function(){
+    var m=sl.dataset.hl==='1'?'back':'front';
+    sl.dataset.mode=m;
+    sl.querySelectorAll('.fnbtn').forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+  }).observe(sl,{attributes:true,attributeFilter:['data-hl']});
+})();
+</script>
 </section>
 <section class="slide" id="s12" data-steps="1" style="background:#000000">
 <img class="el pic" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;" src="assets/image93.png" alt="" draggable="false">
@@ -480,7 +462,7 @@ body.fs #strip{display:none}
   if(sl.classList.contains('active'))play();
 })();
 </script></section>
-<section class="slide" id="sF" data-mode="online" style="background:#000000">
+<section class="slide" id="sF" data-steps="1" data-mode="online" style="background:#000000">
 <img class="el pic" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;" src="assets/image116.png" alt="" draggable="false">
 <div class="el txt flowtitle" data-name="FunnelTitle" style="left:0px;top:92px;width:1440px;height:74px;justify-content:center;"><p style="text-align:center;line-height:1.2"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:52px;background:linear-gradient(90deg,#5aa9ff,#62dcff);-webkit-background-clip:text;background-clip:text;color:transparent;">캠페인 퍼널</span></p></div>
 <div class="el fnbtn on" data-mode="online" style="left:570px">온라인</div><div class="el fnbtn" data-mode="offline" style="left:730px">오프라인</div>
@@ -488,6 +470,17 @@ body.fs #strip{display:none}
 <div class="fngrp" data-mode="offline"><svg class="fnconn" style="left:0px;top:0px;width:1440px;height:810px" viewBox="0 0 1440 810"><polygon points="380.0,324.0 1280.0,324.0 875.0,344.0 785.0,344.0" fill="rgba(74,158,255,.24)" style="animation-delay:0.30s"/><polygon points="785.0,396.0 875.0,396.0 857.0,416.0 803.0,416.0" fill="rgba(74,158,255,.24)" style="animation-delay:0.42s"/><polygon points="803.0,468.0 857.0,468.0 843.5,488.0 816.5,488.0" fill="rgba(74,158,255,.24)" style="animation-delay:0.54s"/><polygon points="816.5,540.0 843.5,540.0 849.5,560.0 810.5,560.0" fill="rgba(255,159,64,.30)" style="animation-delay:0.66s"/><polygon points="810.5,612.0 849.5,612.0 831.0,632.0 829.0,632.0" fill="rgba(74,158,255,.24)" style="animation-delay:0.78s"/></svg><div class="fnlabel" style="left:60px;top:272.0px;width:270px;height:52px;animation-delay:0.00s">랜딩 방문</div><div class="fnbar" style="left:380.0px;top:272.0px;width:900.0px;height:52px;animation-delay:0.00s"></div><div class="fnnum in" style="left:380.0px;top:272.0px;width:900.0px;height:52px;animation-delay:0.25s">150,000</div><div class="fnlabel" style="left:60px;top:344.0px;width:270px;height:52px;animation-delay:0.12s">팝업 버튼 클릭</div><div class="fnbar" style="left:785.0px;top:344.0px;width:90.0px;height:52px;animation-delay:0.12s"></div><div class="fnnum in" style="left:785.0px;top:344.0px;width:90.0px;height:52px;animation-delay:0.37s">15,000</div><div class="fnlabel" style="left:60px;top:416.0px;width:270px;height:52px;animation-delay:0.24s">예약 작성 시작</div><div class="fnbar" style="left:803.0px;top:416.0px;width:54.0px;height:52px;animation-delay:0.24s"></div><div class="fnnum out" style="left:871.0px;top:416.0px;height:52px;animation-delay:0.49s">9,000</div><div class="fnlabel" style="left:60px;top:488.0px;width:270px;height:52px;animation-delay:0.36s">팝업 예약 완료</div><div class="fnbar" style="left:816.5px;top:488.0px;width:27.0px;height:52px;animation-delay:0.36s"></div><div class="fnnum out" style="left:857.5px;top:488.0px;height:52px;animation-delay:0.61s">4,500</div><div class="fnlabel" style="left:60px;top:560.0px;width:270px;height:52px;animation-delay:0.48s">팝업 방문</div><div class="fnbar" style="left:810.5px;top:560.0px;width:16.2px;height:52px;animation-delay:0.48s"></div><div class="fnbar" style="left:826.7px;top:560.0px;width:22.8px;height:52px;background:#ff9f40;animation-delay:0.48s"></div><div class="fnnum out" style="left:863.5px;top:560.0px;height:52px;animation-delay:0.73s">6,500<span class="fnsub">(예약 2,700 + 예약 없음 3,800)</span></div><div class="fnlabel" style="left:60px;top:632.0px;width:270px;height:52px;animation-delay:0.60s">현장 시승 신청</div><div class="fnbar" style="left:829.0px;top:632.0px;width:2.0px;height:52px;animation-delay:0.60s"></div><div class="fnnum out" style="left:845.0px;top:632.0px;height:52px;animation-delay:0.85s">195</div></div>
 <div class="el txt" data-name="TextBox 26" style="left:22.0px;top:37.0px;width:37.0px;height:30.0px;padding:0.88px 0.0px 0.88px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16px;color:#ffffff;">04</span></p></div>
 <div class="el txt" data-name="TextBox 27" style="left:8.0px;top:70.0px;width:318.0px;height:26.0px;padding:0.96px 0.0px 0.96px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:17.41px;letter-spacing:8px;color:rgba(255,255,255,0.59);">Behind Your Drive</span></p></div>
+<script>
+/* 퍼널: '다음'을 누르면 온라인 → 오프라인, '이전'이면 다시 온라인 */
+(function(){
+  var sl=document.currentScript.closest('section');
+  new MutationObserver(function(){
+    var m=sl.dataset.hl==='1'?'offline':'online';
+    sl.dataset.mode=m;
+    sl.querySelectorAll('.fnbtn').forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+  }).observe(sl,{attributes:true,attributeFilter:['data-hl']});
+})();
+</script>
 </section>
 <section class="slide" id="s17" style="background:#000000">
 <img class="el pic" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;" src="assets/image116.png" alt="" draggable="false">
@@ -577,16 +570,15 @@ body.fs #strip{display:none}
 .kb-card{position:absolute;border-radius:14px;background:rgba(255,255,255,.05);border:2px solid}
 .kb-pill{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 18px;border-radius:17px;background:rgba(255,255,255,.14);font-size:17px;font-weight:600;color:#fff}
 
-.k18 .hc{display:flex;flex-direction:column;padding:16px 22px 14px}
-.k18 .hc h4{font-size:26px;font-weight:600;margin-bottom:6px}
-.k18 .hc i{font-style:normal;font-size:16px;color:rgba(255,255,255,.6);margin-top:10px}
-.k18 .hc .o{font-size:19px;font-weight:600;margin-top:3px}
-.k18 .hc p{font-size:18px;line-height:1.42;color:rgba(255,255,255,.9);margin-top:3px}
-.k18 .hc .ice{margin-top:auto;font-size:16px}
-.k18 .pc{position:absolute;top:44px}
-.k18 .pc i{display:block;font-style:normal;font-size:16px;color:rgba(255,255,255,.6)}
-.k18 .pc b{display:block;font-size:19px;font-weight:600;margin-top:6px}
-</style><div class="kb k18" data-name="가설" style="left:67px;top:247px;width:1307px;height:521px;"><div class="kb-card hc" style="left:1.5px;top:1.5px;width:418.5px;height:322px;border-color:#4c94ff"><h4 style="color:#4c94ff">H1 · 1순위</h4><i>관찰 (가상)</i><div class="o">신청 완료율 38% (목표 50%)</div><i>가설</i><p>4단계 신청을 2단계로 줄이면<br>완료율이 50%까지 오른다</p><i>이유</i><p>입력할 것이 많아 중간에 그만둔다</p><div class="ice" style="color:#4c94ff">ICE (추정) &nbsp;영향 9 · 확신 7 · 쉬움 8 = 8.0</div></div><div class="kb-card hc" style="left:444.0px;top:1.5px;width:418.5px;height:322px;border-color:#60d9ff"><h4 style="color:#60d9ff">H2</h4><i>관찰 (가상)</i><div class="o">신청 폼 시작률 7% (목표 10%)</div><i>가설</i><p>첫 화면에 '집 앞 방문 시승'을<br>보여 주면 시작률이 10%가 된다</p><i>이유</i><p>시승까지 할 이유를 못 느낀다</p><div class="ice" style="color:#60d9ff">ICE (추정) &nbsp;영향 7 · 확신 6 · 쉬움 9 = 7.3</div></div><div class="kb-card hc" style="left:886.5px;top:1.5px;width:418.5px;height:322px;border-color:#7cfac4"><h4 style="color:#7cfac4">H3</h4><i>관찰 (가상)</i><div class="o">팝업 방문율 52% (목표 60%)</div><i>가설</i><p>전날·당일 알림톡을 보내면<br>방문율이 60%까지 오른다</p><i>이유</i><p>예약 뒤 일정을 잊거나 미룬다</p><div class="ice" style="color:#7cfac4">ICE (추정) &nbsp;영향 6 · 확신 7 · 쉬움 8 = 7.0</div></div><div class="kb-card" style="left:1.5px;top:345px;width:1305px;height:130px;border-color:#4c94ff;background:rgba(76,148,255,.13)"><div style="position:absolute;left:22px;top:12px;font-size:21px;font-weight:600;color:#60d9ff">H1 검증 계획</div><div class="pc" style="left:22px"><i>방법</i><b>A/B 테스트 (4단계 vs 2단계)</b></div><div class="pc" style="left:337px"><i>성공 기준</i><b>신청 완료율 50% 이상</b></div><div class="pc" style="left:652px"><i>기간</i><b>2주 (팝업 운영 기간)</b></div><div class="pc" style="left:967px"><i>결정</i><b>적용 · 재시험 · 폐기</b></div></div><div class="kb-note" style="top:488px">※ 관찰 수치는 가상, 점수는 추정입니다. Amplitude 데이터가 쌓이면 실제 값으로 바꿉니다.</div></div>
+.k18 .hc{display:flex;flex-direction:column;padding:24px 28px}
+.k18 .hc h4{font-size:27px;font-weight:600;margin-bottom:14px}
+.k18 .hc i{font-style:normal;font-size:16px;color:rgba(255,255,255,.6)}
+.k18 .hc p{font-size:19px;line-height:1.5;color:rgba(255,255,255,.9);margin-top:6px;word-break:keep-all}
+.k18 .hc p.hy{font-size:22px;color:#fff;height:132px}
+.k18 .hc p b{font-weight:700}
+.k18 .hc .sec{border-top:1px solid rgba(255,255,255,.16);padding-top:16px;height:112px}
+.k18 .hc p.dc{font-weight:600;color:#fff}
+</style><div class="kb k18" data-name="가설" style="left:67px;top:247px;width:1307px;height:521px;"><div class="kb-card hc" style="left:1.5px;top:12px;width:418.5px;height:460px;border-color:#4c94ff"><h4 style="color:#4c94ff">H1 · 채널</h4><i>가설</i><p class="hy">엘리베이터 광고는 <b>팝업 장소(스타필드 수원)에 가까운 단지</b>일수록 팝업 예약과 시승 신청이 많을 것이다</p><div class="sec"><i>검증 방법</i><p>거리별로 단지를 묶어 QR 성과를 비교</p></div><div class="sec"><i style="color:#4c94ff">결과로 정할 것</i><p class="dc">옥외광고를 걸 지역 범위</p></div></div><div class="kb-card hc" style="left:444.0px;top:12px;width:418.5px;height:460px;border-color:#60d9ff"><h4 style="color:#60d9ff">H2 · 팝업</h4><i>가설</i><p class="hy">팝업에서 차를 <b>직접 보고 체험한 사람</b>은 광고만 본 사람보다 신청률이 높을 것이다</p><div class="sec"><i>검증 방법</i><p>팝업 현장 QR로 온 사람과 온라인 광고로 온 사람의 신청률을 비교</p></div><div class="sec"><i style="color:#60d9ff">결과로 정할 것</i><p class="dc">팝업을 계속 할 가치가 있는지</p></div></div><div class="kb-card hc" style="left:886.5px;top:12px;width:418.5px;height:460px;border-color:#7cfac4"><h4 style="color:#7cfac4">H3 · 팝업</h4><i>가설</i><p class="hy"><b>미리 예약하고 온 사람</b>은 그냥 들른 사람보다 신청률이 높을 것이다</p><div class="sec"><i>검증 방법</i><p>예약 방문자와 현장 방문자의 신청률을 비교</p></div><div class="sec"><i style="color:#7cfac4">결과로 정할 것</i><p class="dc">"팝업 신청" 광고에 돈을 쓸 가치가 있는지</p></div></div></div>
 <div class="el txt" data-name="TextBox 5" style="left:240px;top:177.0px;width:960px;height:38.0px;padding:0.0px 0.0px 0.0px 0.0px;justify-content:flex-start;"><p style="text-align:center;line-height:1.394"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:400;font-size:25.5px;color:#ffffff;">가장 많이 떠나는 곳부터 하나씩 바꿔 확인한다</span></p></div>
 <div class="el txt" data-name="TextBox 6" style="left:22.0px;top:37.0px;width:37.0px;height:30.0px;padding:0.88px 0.0px 0.88px 0.0px;justify-content:center;"><p style="text-align:left;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:16px;color:#ffffff;">04</span></p></div>
 <div class="el txt" data-name="TextBox 7" style="left:8.0px;top:70.0px;width:318.0px;height:26.0px;padding:0.96px 0.0px 0.96px 0.0px;justify-content:center;"><p style="text-align:center;line-height:1.285"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:400;font-size:17.41px;letter-spacing:8px;color:rgba(255,255,255,0.59);">Behind Your Drive</span></p></div>
@@ -694,7 +686,20 @@ document.addEventListener('keydown',e=>{
 document.getElementById('prev').onclick=prev;
 document.getElementById('next').onclick=next;
 document.getElementById('fsb').onclick=toggleFS;
-document.querySelectorAll('.fnbtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const sec=b.closest('.slide');sec.dataset.mode=b.dataset.mode;sec.querySelectorAll('.fnbtn').forEach(x=>x.classList.toggle('on',x===b))}));
+/* 번호 + Enter 로 슬라이드 이동 */
+(function(){
+  var buf='',timer,box=document.createElement('div');
+  box.id='goto';box.style.cssText="position:fixed;left:50%;bottom:calc(var(--strip,0px) + 24px);transform:translateX(-50%);z-index:50;display:none;padding:8px 22px;border-radius:10px;background:rgba(0,0,0,.75);color:#fff;font:600 24px Pretendard,'Malgun Gothic',sans-serif;pointer-events:none";
+  document.body.appendChild(box);
+  function show(){box.textContent=buf+' / '+N+'  ↵';box.style.display=buf?'block':'none'}
+  function clear(){buf='';clearTimeout(timer);show()}
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(/^[0-9]$/.test(e.key)){e.preventDefault();buf=(buf+e.key).slice(-3);clearTimeout(timer);timer=setTimeout(clear,3000);show()}
+    else if(e.key==='Enter'&&buf){e.preventDefault();var n=+buf;clear();if(n>0)go(n-1)}
+    else if(buf){if(e.key==='Backspace'){e.preventDefault();buf=buf.slice(0,-1);show()}else clear()}
+  });
+})();
 addEventListener('resize',fit);fit();
 go((parseInt(location.hash.slice(1))||1)-1);
 </script>

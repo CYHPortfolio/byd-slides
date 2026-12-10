@@ -60,9 +60,33 @@ def copy_imgs(index_path):
         shutil.copy(os.path.join(HERE, 'overrides', n), os.path.join(assets, n))
 
 
+STEP_JS = """<script>
+/* 리플렛: '다음'을 누르면 앞면 → 뒷면, '이전'이면 다시 앞면 */
+(function(){
+  var sl=document.currentScript.closest('section');
+  new MutationObserver(function(){
+    var m=sl.dataset.hl==='1'?'back':'front';
+    sl.dataset.mode=m;
+    sl.querySelectorAll('.fnbtn').forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+  }).observe(sl,{attributes:true,attributeFilter:['data-hl']});
+})();
+</script>
+"""
+
+
+def add_step(s):
+    i = s.index('<section class="slide" id="sL"')
+    j = s.index('</section>', i)
+    sec = s[i:j]
+    if 'data-steps' in sec:
+        return s
+    sec = sec.replace('id="sL"', 'id="sL" data-steps="1"', 1) + STEP_JS
+    return s[:i] + sec + s[j:]
+
+
 if __name__ == '__main__':
     p = sys.argv[1]
     t = open(p, encoding='utf-8').read()
-    open(p, 'w', encoding='utf-8').write(patchL(patch8(t)))
+    open(p, 'w', encoding='utf-8').write(add_step(patchL(patch8(t))))
     copy_imgs(p)
     print('ok')
