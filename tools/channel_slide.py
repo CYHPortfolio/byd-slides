@@ -13,14 +13,14 @@ CHANNELS = [
     ('옥외광고 (엘리베이터)', '매일 아파트 엘리베이터에서 QR과 함께 노출되어, 가족 단위로 사는 3040에게 캠페인을 자연스럽게 알릴 수 있습니다.'),
 ]
 
-CSS = """#s8 .ch{position:absolute;left:0;top:0;width:1440px;height:810px;font-family:Pretendard,'Malgun Gothic',sans-serif;color:#fff}
-#s8 .ch-box{position:absolute;left:121px;width:1199px;height:95px;box-sizing:border-box;border:1.5px solid #3461a8;border-radius:18px;background:#232326}
-#s8 .ch-box img{position:absolute;left:25px;top:4px;width:85px;height:85px}
-#s8 .ch-box b{position:absolute;left:134px;top:13px;font-size:24px;font-weight:700;line-height:30px;white-space:nowrap}
-#s8 .ch-box span{position:absolute;left:134px;top:49px;font-size:18.5px;color:#d6d6d9;line-height:26px;white-space:nowrap}
-#s8 .ch-why{position:absolute;left:121px;top:590px;width:1199px;height:121px;box-sizing:border-box;border:1.5px solid #55555a;border-radius:18px;background:#1b1b1d}
-#s8 .ch-pill{position:absolute;left:121px;top:590px;height:39px;padding:0 24px;border-radius:20px;background:#96969b;color:#1c1c1e;font-size:20px;font-weight:600;line-height:39px;white-space:nowrap}
-#s8 .ch-body{position:absolute;left:151px;top:638px;font-size:19.5px;line-height:31.5px;white-space:nowrap}
+CSS = """.ch{position:absolute;left:0;top:0;width:1440px;height:810px;font-family:Pretendard,'Malgun Gothic',sans-serif;color:#fff}
+.ch .ch-box{position:absolute;left:121px;width:1199px;height:95px;box-sizing:border-box;border:1.5px solid #3461a8;border-radius:18px;background:#232326}
+.ch .ch-box img{position:absolute;left:25px;top:4px;width:85px;height:85px}
+.ch .ch-box b{position:absolute;left:134px;top:13px;font-size:24px;font-weight:700;line-height:30px;white-space:nowrap}
+.ch .ch-box span{position:absolute;left:134px;top:49px;font-size:18.5px;color:#d6d6d9;line-height:26px;white-space:nowrap}
+.ch .ch-why{position:absolute;left:121px;top:590px;width:1199px;height:121px;box-sizing:border-box;border:1.5px solid #55555a;border-radius:18px;background:#1b1b1d}
+.ch .ch-pill{position:absolute;left:121px;top:590px;height:39px;padding:0 24px;border-radius:20px;background:#96969b;color:#1c1c1e;font-size:20px;font-weight:600;line-height:39px;white-space:nowrap}
+.ch .ch-body{position:absolute;left:151px;top:638px;font-size:19.5px;line-height:31.5px;white-space:nowrap}
 """
 
 
