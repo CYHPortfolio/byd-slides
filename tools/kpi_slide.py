@@ -115,9 +115,9 @@ def build():
     h.append(varrow(2))
     for col in (3, 4):
         h.append(harrow(col, 1))
-    h.append('<div class="kp-bar"><span>GTM · 버튼·폼 이벤트 수집</span><i>→</i><span>GA4 · 전환·이탈 흐름 분석</span><i>→</i><span>대시보드 · 목표와 비교</span></div>')
+    h.append('<div class="kp-bar"><span>Amplitude · 버튼·폼 이벤트 수집</span><i>→</i><span>Amplitude · 전환·이탈 흐름 분석</span><i>→</i><span>대시보드 · 목표와 비교</span></div>')
     h.append(build2())
-    h.append('<div class="kp-note">※ 목표는 추정입니다. GA4·GTM 태그 설치 전이라 이벤트는 설계안입니다.</div></div>')
+    h.append('<div class="kp-note">※ 목표는 추정입니다. 랜딩에 Amplitude 코드를 심어 두었고, 이벤트는 설계안입니다.</div></div>')
     return '\n'.join(h)
 
 
