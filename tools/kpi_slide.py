@@ -2,7 +2,7 @@
 사용: python kpi_slide.py index.html   (여러 번 실행해도 한 번만 적용)
  - 열1 ① / 열2 ② / 열3 ③·⑥ / 열4 ④·⑦ / 열5 ⑤·⑧ 순서, 같은 열은 동시에 등장 (슬라이드에 들어올 때 자동 재생)
  - 이어서 하단 띠와 안내 문구는 처음부터 고정. 좌표는 원본 그림(1920x1080)을 0.75배한 값
- - '다음'을 한 번 누르면 ⑦ 팝업 방문은 왼쪽 끝, ⑧ 현장 시승 신청은 오른쪽 끝으로 옮겨 가고 그 사이에 2차 KPI 단계가 나온다
+ - '다음'을 한 번 누르면 랜딩 페이지 QR 코드 화면이 나온다
 """
 import sys
 
@@ -28,35 +28,18 @@ BOXES = [
 
 
 CSS2 = """
-.kp .k2-title,.kp .k2-subt{position:absolute;left:0;width:1440px;text-align:center;opacity:0}
-.kp .k2-title{top:84px;font-size:46px;font-weight:700;color:#4aa3e6;line-height:60px}
-.kp .k2-subt{top:150px;font-size:24px;font-weight:300}
-.kp .k2-card{position:absolute;box-sizing:border-box;border:1.5px solid;border-radius:14px;overflow:hidden;text-align:center;opacity:0;pointer-events:none}
-.kp .k2-stage{height:36px;line-height:36px;font-size:16px;font-weight:700;color:#0b0b0d}
-.kp .k2-act{height:58px;margin-top:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;line-height:1.35}
-.kp .k2-qr{margin-top:10px;font-size:17px;font-weight:600}
-.kp .k2-num{margin-top:18px;font-size:36px;font-weight:700;line-height:44px}
-.kp .k2-prev{margin-top:6px;font-size:15px;color:#aab0b8}
-.kp .k2-prev b{color:#fff;font-weight:600;margin-left:4px}
-.kp .k2-rate{display:flex;justify-content:space-between;align-items:baseline;margin:22px 16px 6px;font-size:14px;color:#aab0b8}
-.kp .k2-rate b{font-size:21px}
-.kp .k2-track{margin:0 16px;height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
-.kp .k2-track i{display:block;height:100%;border-radius:4px}
-.kp .k2-arr{position:absolute;opacity:0}
-.kp .k2-sum{position:absolute;left:60px;top:652px;width:1320px;height:75px;box-sizing:border-box;border:1.5px solid #3b6fd1;border-radius:12px;background:#0d1526;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:300;opacity:0}
-.kp .k2-sum b{font-weight:700;margin:0 6px;color:#4ea6ff}
-.kp .k2-sum i{font-style:normal;color:#9aa0a6;margin:0 28px}
-/* 2차 화면 (다음 한 번) */
+.kp .qr-title,.kp .qr-subt,.kp .qr-card,.kp .qr-url{position:absolute;opacity:0;pointer-events:none}
+.kp .qr-title,.kp .qr-subt,.kp .qr-url{left:0;width:1440px;text-align:center}
+.kp .qr-title{top:84px;font-size:50px;font-weight:700;color:#4aa3e6;line-height:60px}
+.kp .qr-subt{top:150px;font-size:26px;font-weight:300}
+.kp .qr-card{left:490px;top:220px;width:460px;height:460px;border-radius:24px;background:#fff;padding:10px;box-sizing:border-box;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.kp .qr-card img{display:block;width:100%;height:100%}
+.kp .qr-url{top:706px;font-size:22px;color:#bfe0ff;letter-spacing:.3px}
+/* QR 화면 (다음 한 번) */
 .slide[data-hl="1"] .kp .kp-box,.slide[data-hl="1"] .kp .kp-arr{animation:none;opacity:0;transition:opacity .25s}
-.slide[data-hl="1"] .kp .kp-bar,.slide[data-hl="1"] .kp .kp-title,.slide[data-hl="1"] .kp .kp-subt{opacity:0;transition:opacity .25s}
-.slide[data-hl="1"] .kp .kp-go{top:236px!important;width:200px;height:360px;transition:left .6s ease,top .6s ease,width .6s ease,height .6s ease,opacity .45s ease .15s}
-.slide[data-hl="1"] .kp .kp-go[data-go="3"]{left:40px!important}
-.slide[data-hl="1"] .kp .kp-go[data-go="4"]{left:1200px!important}
-.slide[data-hl="1"] .kp .k2-end{left:var(--l)!important;top:236px!important;width:200px!important;height:360px!important;opacity:1;transition:left .6s ease,top .6s ease,width .6s ease,height .6s ease,opacity .4s ease .1s}
-.slide[data-hl="1"] .kp .k2-mid{opacity:1;animation:kpPop .3s cubic-bezier(.2,.8,.3,1.25) both;animation-delay:var(--w)}
-.slide[data-hl="1"] .kp .k2-arr{opacity:1;animation:kpPop .3s ease-out both;animation-delay:var(--w)}
-.slide[data-hl="1"] .kp .k2-title,.slide[data-hl="1"] .kp .k2-subt{opacity:1;transition:opacity .35s ease .2s}
-.slide[data-hl="1"] .kp .k2-sum{opacity:1;transition:opacity .35s ease 1.2s}
+.slide[data-hl="1"] .kp .kp-bar,.slide[data-hl="1"] .kp .kp-title,.slide[data-hl="1"] .kp .kp-subt,.slide[data-hl="1"] .kp .kp-note{opacity:0;transition:opacity .25s}
+.slide[data-hl="1"] .kp .qr-title,.slide[data-hl="1"] .kp .qr-subt,.slide[data-hl="1"] .kp .qr-url{opacity:1;transition:opacity .35s ease .2s}
+.slide[data-hl="1"] .kp .qr-card{pointer-events:auto;cursor:pointer;opacity:1;animation:kpPop .35s cubic-bezier(.2,.8,.3,1.25) .2s both}
 @media (prefers-reduced-motion:reduce){.slide[data-hl="1"] .kp *{transition:none!important;animation:none!important}}
 """
 
@@ -108,43 +91,16 @@ BG = ('<img class="el pic" data-name="Picture 2" style="left:-1.0px;top:-1.0px;w
       'src="assets/image93.png" alt="" draggable="false">' + chr(10))  # 12번과 같은 배경
 
 
-# 2차 KPI: (단계, 방문객 행동, 지급 QR, 측정 이벤트, 인원, 직전 단계 대비, 방문 대비 %, 색)
-STAGES = [
-    ('입장', '팝업 방문', 'QR 없음', '현장 기록', '6,500명', '-', 100, ORANGE),
-    ('2차 KPI ①', '배터리 영상<br>부스 시청', '1차 QR', 'qr_battery', '5,200명', '80%', 80, BLUE),
-    ('2차 KPI ②', '차량 부스<br>체험', '2차 QR', 'qr_car', '4,160명', '80%', 64, BLUE),
-    ('2차 KPI ③', '유지비 키오스크<br>완료', '3차 QR', 'qr_cost', '3,120명', '75%', 48, BLUE),
-    ('2차 KPI ④ (완주)', '나가기 전<br>첫 오퍼 수령', '랜딩 QR', 'qr_offer', '2,730명', '87.5%', 42, BLUE),
-    ('최종', '현장 시승 신청', 'QR 없음', 'generate_lead', '195명', '7.1%', 3, GREEN),
-]
-K2X = [40 + n * 232 for n in range(6)]
-
-
-def card(n):
-    stage, act, qr, ev, num, prev, pct, (bg, bd, tc) = STAGES[n]
-    if n in (0, 5):  # 양 끝: ⑦·⑧ 상자 자리에서 출발해 끝으로 이동
-        cls, pos = 'k2-card k2-end', f'left:{XS[3 if n == 0 else 4]}px;top:{Y2}px;width:240px;height:165px;--l:{K2X[n]}px'
-    else:
-        cls, pos = 'k2-card k2-mid', f'left:{K2X[n]}px;top:236px;width:200px;height:360px;--w:{0.45 + (n - 1) * 0.16:.2f}s'
-    return (f'<div class="{cls}" style="{pos};background:{bg};border-color:{bd}">'
-            f'<div class="k2-stage" style="background:{bd}">{stage}</div><div class="k2-act">{act}</div>'
-            f'<div class="k2-qr" style="color:{tc}">{qr}</div><div class="kp-pill">{ev}</div>'
-            f'<div class="k2-num">{num}</div><div class="k2-prev">직전 단계 대비 <b>{prev}</b></div>'
-            f'<div class="k2-rate"><span>방문 대비</span><b style="color:{tc}">{pct}%</b></div>'
-            f'<div class="k2-track"><i style="width:{pct}%;background:{tc}"></i></div></div>')
-
-
-def k2arrow(n):  # n 번째 카드 왼쪽의 화살표
-    return (f'<svg class="k2-arr" style="left:{K2X[n] - 28}px;top:404px;--w:{0.45 + (n - 1) * 0.16:.2f}s" width="24" height="24" viewBox="0 0 24 24">'
-            '<path d="M4 3 L22 12 L4 21 z" fill="#9aa0a6"/></svg>')
+# 2차 화면: 랜딩 페이지 QR (그림: overrides/landing_qr.png)
+LANDING_URL = 'https://kjhyun0412.github.io/BYD/'
 
 
 def build2():
-    h = ['<div class="k2-title">2차 KPI · 팝업 체험 흐름</div><div class="k2-subt">방문객이 부스를 거치며 받는 QR로 단계별 참여를 측정</div>']
-    h += [card(n) for n in range(6)]
-    h += [k2arrow(n) for n in range(1, 6)]
-    h.append('<div class="k2-sum">팝업 방문 <b>6,500명</b><i>→</i>완주 <b>2,730명</b> (방문의 42%)<i>→</i>현장 시승 신청 <b>195명</b> (방문의 3%)</div>')
-    return '\n'.join(h)
+    return '\n'.join([
+        '<div class="qr-title">랜딩 페이지</div><div class="qr-subt">QR 코드를 스캔해 직접 둘러보세요</div>',
+        '<a class="qr-card" href="%s" target="_blank" rel="noopener" onclick="event.stopPropagation()"><img src="assets/landing_qr.png" alt="랜딩 페이지 QR 코드" draggable="false"></a>' % LANDING_URL,
+        '<div class="qr-url">%s</div>' % LANDING_URL.replace('https://', '').rstrip('/'),
+    ])
 
 
 def build():
@@ -153,8 +109,6 @@ def build():
          '<div class="kp-title">KPI 측정 흐름</div><div class="kp-subt">광고부터 시승 신청까지 · 시승 신청 합계 945명</div>']
     for col, row, c, *r in BOXES:
         b = box(col, row, c, *r)
-        if row == 1 and col in (3, 4):  # ⑦·⑧ 은 2차 화면에서 양 끝으로 이동
-            b = b.replace('class="kp-box"', 'class="kp-box kp-go" data-go="%d"' % col)
         h.append(b)
     for col in (1, 2, 3, 4):
         h.append(harrow(col, 0))
