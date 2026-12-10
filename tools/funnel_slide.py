@@ -61,9 +61,7 @@ def group(mode, rows):
     return '<div class="fngrp" data-mode="%s">%s%s</div>' % (mode, svg, ''.join(html))
 
 
-CSS = """.fnbtn{position:absolute;top:196px;width:150px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;cursor:pointer;user-select:none;border:1.5px solid rgba(95,216,255,.45);color:rgba(255,255,255,.75);background:rgba(255,255,255,.05);transition:background .25s,color .25s,box-shadow .25s,transform .15s}
-.fnbtn:hover{background:rgba(95,216,255,.18);color:#fff}
-.fnbtn:active{transform:scale(.97)}
+CSS = """.fnbtn{position:absolute;top:196px;width:150px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;pointer-events:none;user-select:none;border:1.5px solid rgba(95,216,255,.45);color:rgba(255,255,255,.75);background:rgba(255,255,255,.05);transition:background .25s,color .25s,box-shadow .25s,transform .15s}
 .fnbtn.on{background:linear-gradient(90deg,#3d84ff,#2fc8ff);border-color:transparent;color:#fff;box-shadow:0 0 22px rgba(61,132,255,.55)}
 .fngrp{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .3s}
 .slide[data-mode="online"] .fngrp[data-mode="online"],.slide[data-mode="offline"] .fngrp[data-mode="offline"]{opacity:1}
@@ -82,8 +80,7 @@ CSS = """.fnbtn{position:absolute;top:196px;width:150px;height:48px;border-radiu
 @keyframes fnFade{from{opacity:0}to{opacity:1}}
 """
 
-JS = """document.querySelectorAll('.fnbtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const sec=b.closest('.slide');sec.dataset.mode=b.dataset.mode;sec.querySelectorAll('.fnbtn').forEach(x=>x.classList.toggle('on',x===b))}));
-"""
+JS = ''  # 버튼 클릭 전환은 쓰지 않는다 (다음/이전으로만 전환, 버튼은 현재 상태 표시용)
 
 
 def patch(s):
@@ -114,8 +111,32 @@ def patch(s):
     return s
 
 
+STEP_JS = """<script>
+/* 퍼널: '다음'을 누르면 온라인 → 오프라인, '이전'이면 다시 온라인 */
+(function(){
+  var sl=document.currentScript.closest('section');
+  new MutationObserver(function(){
+    var m=sl.dataset.hl==='1'?'offline':'online';
+    sl.dataset.mode=m;
+    sl.querySelectorAll('.fnbtn').forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+  }).observe(sl,{attributes:true,attributeFilter:['data-hl']});
+})();
+</script>
+"""
+
+
+def add_step(s):
+    i = s.index('<section class="slide" id="sF"')
+    j = s.index('</section>', i)
+    sec = s[i:j]
+    if 'data-steps' in sec:
+        return s
+    sec = sec.replace('id="sF"', 'id="sF" data-steps="1"', 1) + STEP_JS
+    return s[:i] + sec + s[j:]
+
+
 if __name__ == '__main__':
     p = sys.argv[1]
     t = open(p, encoding='utf-8').read()
-    open(p, 'w', encoding='utf-8').write(patch(t))
+    open(p, 'w', encoding='utf-8').write(add_step(patch(t)))
     print('ok')
