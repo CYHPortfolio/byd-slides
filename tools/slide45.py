@@ -35,14 +35,14 @@ def build4():
     inner += t(384, 32, '3C 분석', 38, 600, '#6ff0ff')
     inner += ('<svg style="position:absolute;left:0;top:0" width="800" height="695" viewBox="0 0 800 695">'
               '<circle cx="384" cy="251" r="175" fill="rgba(79,155,255,.28)" stroke="#4f9bff" stroke-width="3"/>'
-              '<circle cx="259" cy="451" r="175" fill="rgba(125,250,200,.22)" stroke="#7dfac8" stroke-width="3"/>'
-              '<circle cx="509" cy="451" r="175" fill="rgba(143,107,255,.30)" stroke="#8f6bff" stroke-width="3"/></svg>')
+              '<circle cx="509" cy="451" r="175" fill="rgba(125,250,200,.22)" stroke="#7dfac8" stroke-width="3"/>'
+              '<circle cx="259" cy="451" r="175" fill="rgba(143,107,255,.30)" stroke="#8f6bff" stroke-width="3"/></svg>')
     inner += t(384, 114, 'Customer', 19, 400, cap, 'letter-spacing:2px')
     inner += t(384, 158, '고객', 34, 700) + t(384, 204, '3040 부부', 25, 300) + t(384, 239, '충전·안전 불안', 25, 300)
-    inner += t(219, 425, 'Company', 19, 400, cap, 'letter-spacing:2px')
-    inner += t(219, 465, 'BYD', 34, 700) + t(219, 508, '배터리·PHEV', 25, 300) + t(219, 543, '선입견은 약점', 25, 300)
-    inner += t(535, 425, 'Competitor', 19, 400, cap, 'letter-spacing:2px')
-    inner += t(535, 465, '경쟁사', 34, 700) + t(535, 508, '투싼·스포티지', 25, 300) + t(535, 543, 'RAV4 PHEV', 25, 300)
+    inner += t(535, 425, 'Company', 19, 400, cap, 'letter-spacing:2px')
+    inner += t(535, 465, 'BYD', 34, 700) + t(535, 508, '배터리·PHEV', 25, 300) + t(535, 543, '선입견은 약점', 25, 300)
+    inner += t(219, 425, 'Competitor', 19, 400, cap, 'letter-spacing:2px')
+    inner += t(219, 465, '경쟁사', 34, 700) + t(219, 508, '투싼·스포티지', 25, 300) + t(219, 543, 'RAV4 PHEV', 25, 300)
     inner += t(384, 377, '기회', 22, 600)
     # 구분선
     inner += '<div style="position:absolute;left:800px;top:35px;height:632px;border-left:1.5px dashed rgba(255,255,255,.28)"></div>'
