@@ -19,3 +19,4 @@
 - 브랜치를 만들어 수정하고 Pull Request로 합치는 것을 권장합니다.
 - 채널 선정 이유 슬라이드는 `python tools/channel_slide.py index.html` 로 다시 만들며(leaflet_slide.py 다음에 실행), 변환 후 다시 적용해야 합니다.
 - 번호+Enter 로 슬라이드 이동 기능은 `python tools/goto_page.py index.html` 로 넣었으며, 변환 후 다시 적용해야 합니다.
+- 애니메이션 도중 "다음"을 누르면 완성 화면을 먼저 보여주는 기능은 `python tools/finish_anim.py index.html` 로 넣었으며, 변환 후 다시 적용해야 합니다.
