@@ -15,4 +15,5 @@
 - 15번 슬라이드(캠페인 퍼널, 온라인/오프라인 전환 버튼)는 `python tools/funnel_slide.py index.html` 로 만들었으며, 변환 후 다시 적용해야 합니다.
 - 4번(3C·PESTEL)·5번(문제 카드 단계별 등장) 슬라이드는 `python tools/slide45.py index.html` 로 만들었으며, 변환 후 다시 적용해야 합니다.
 - 8번 문구 수정과 팝업 리플렛(앞면/뒷면 전환) 슬라이드는 `python tools/leaflet_slide.py index.html` 로 만들었으며, 변환 후 다시 적용해야 합니다.
+- 7번과 8번 사이 영상 슬라이드는 `python tools/video_slide.py index.html` 로 만들었으며(영상은 `tools/overrides/story_video.mp4`), 변환 후 다시 적용해야 합니다.
 - 브랜치를 만들어 수정하고 Pull Request로 합치는 것을 권장합니다.
