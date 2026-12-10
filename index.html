@@ -313,7 +313,47 @@ body.fs #strip{display:none}
 <div class="el txt" data-name="TextBox 26" style="left:465.0px;top:158.0px;width:518.0px;height:38.0px;padding:0.0px 0.0px 0.0px 0.0px;justify-content:flex-start;"><p style="text-align:center;line-height:1.394"><span style="font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:300;font-size:25.5px;color:#ffffff;">광고 유입부터 시승 신청까지 한 번에 이어지는 동선</span></p></div>
 </section>
 <section class="slide" id="s12" style="background:#000000">
-<img class="el pic" style="left:0;top:0;width:1440px;height:810px;" src="assets/kpi_flow.png" alt="KPI 측정 흐름" draggable="false">
+<img class="el pic" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;" src="assets/image93.png" alt="" draggable="false">
+<style>
+#s12 .kp{position:absolute;left:0;top:0;width:1440px;height:810px;font-family:Pretendard,'Malgun Gothic',sans-serif;color:#fff}
+#s12 .kp-box{position:absolute;width:240px;height:165px;box-sizing:border-box;border:1.5px solid;border-radius:12px;text-align:center}
+#s12 .kp-t{margin-top:12px;font-size:19px;font-weight:600;line-height:28px}
+#s12 .kp-pill{display:inline-block;margin-top:8px;padding:0 14px;height:27px;line-height:27px;border-radius:14px;background:#25272c;font-size:15.5px;color:#d3d6db}
+#s12 .kp-big{margin-top:11px;font-size:31px;font-weight:700;line-height:40px}
+#s12 .kp-sub{margin-top:3px;font-size:15.5px;color:#aab0b8}
+#s12 .kp-arr{position:absolute}
+#s12 .kp-bar{position:absolute;left:60px;top:652px;width:1320px;height:75px;box-sizing:border-box;border:1.5px solid #3b6fd1;border-radius:12px;background:#0d1526;display:flex;align-items:center;justify-content:space-around;font-size:24px;font-weight:300;color:#4ea6ff}
+#s12 .kp-bar i{font-style:normal;color:#9aa0a6;font-size:26px}
+#s12 .kp-note{position:absolute;left:0;top:764px;width:1440px;text-align:center;font-size:17px;color:#8a8f96}
+#s12 .kp-title{position:absolute;left:0;top:84px;width:1440px;text-align:center;font-size:50px;font-weight:700;color:#4aa3e6;line-height:60px}
+#s12 .kp-subt{position:absolute;left:0;top:150px;width:1440px;text-align:center;font-size:26px;font-weight:300;color:#fff}
+#s12 .kp-tag{position:absolute;left:22px;top:37px;font-size:16px;font-weight:300}
+#s12 .kp-brand{position:absolute;left:8px;top:70px;width:318px;text-align:center;font-size:17.41px;font-weight:300;letter-spacing:8px;color:rgba(255,255,255,.59)}
+#s12.active .kp-box,#s12.active .kp-arr{animation:kpPop .28s cubic-bezier(.2,.8,.3,1.25) both;animation-delay:var(--d)}
+@keyframes kpPop{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#s12.active .kp-box,#s12.active .kp-arr{animation:none}}
+</style>
+<div class="kp" data-name="KPI 흐름">
+<div class="kp-tag">04</div><div class="kp-brand">Behind Your Drive</div>
+<div class="kp-title">KPI 측정 흐름</div><div class="kp-subt">광고부터 시승 신청까지 · 시승 신청 합계 945명</div>
+<div class="kp-box" style="left:60px;top:210px;background:#0d1526;border-color:#3b6fd1;--d:0.15s"><div class="kp-t" style="color:#5aa9ff">① 광고 클릭</div><div class="kp-pill">UTM</div><div class="kp-big">CTR 3~10%</div><div class="kp-sub">광고비 5,148만 원 (VAT 포함)</div></div>
+<div class="kp-box" style="left:330px;top:210px;background:#0d1526;border-color:#3b6fd1;--d:0.37s"><div class="kp-t" style="color:#5aa9ff">② 랜딩 방문</div><div class="kp-pill">page_view</div><div class="kp-big">150,000명</div><div class="kp-sub">도전 목표</div></div>
+<div class="kp-box" style="left:600px;top:210px;background:#0d1526;border-color:#3b6fd1;--d:0.59s"><div class="kp-t" style="color:#5aa9ff">③ CTA 클릭</div><div class="kp-pill">click_cta</div><div class="kp-big">클릭률 10%</div><div class="kp-sub">시승·팝업 버튼 각각</div></div>
+<div class="kp-box" style="left:870px;top:210px;background:#0d1526;border-color:#3b6fd1;--d:0.81s"><div class="kp-t" style="color:#5aa9ff">④ 폼 작성 시작</div><div class="kp-pill">form_start</div><div class="kp-big">시작률 25%</div><div class="kp-sub">시승 클릭 중</div></div>
+<div class="kp-box" style="left:1140px;top:210px;background:#0b1c1c;border-color:#4d9f96;--d:1.03s"><div class="kp-t" style="color:#5fe3c8">⑤ 온라인 시승 신청</div><div class="kp-pill">generate_lead</div><div class="kp-big">750명</div><div class="kp-sub">작성 시작의 20%</div></div>
+<div class="kp-box" style="left:600px;top:442px;background:#0d1526;border-color:#3b6fd1;--d:0.59s"><div class="kp-t" style="color:#5aa9ff">⑥ 팝업 예약 완료</div><div class="kp-pill">reserve_popup</div><div class="kp-big">4,500명</div><div class="kp-sub">랜딩의 3%</div></div>
+<div class="kp-box" style="left:870px;top:442px;background:#23180a;border-color:#c88a4d;--d:0.81s"><div class="kp-t" style="color:#ffa94d">⑦ 팝업 방문</div><div class="kp-pill">현장 기록</div><div class="kp-big">6,500명</div><div class="kp-sub">예약 2,700 + 예약 없음 3,800</div></div>
+<div class="kp-box" style="left:1140px;top:442px;background:#0b1c1c;border-color:#4d9f96;--d:1.03s"><div class="kp-t" style="color:#5fe3c8">⑧ 현장 시승 신청</div><div class="kp-pill">현장 기록</div><div class="kp-big">195명</div><div class="kp-sub">방문의 3% · 완주 2,730명</div></div>
+<svg class="kp-arr" style="left:300px;top:280px;--d:0.37s" width="30" height="24" viewBox="0 0 30 24"><path d="M4 3 L26 12 L4 21 z" fill="#9aa0a6"/></svg>
+<svg class="kp-arr" style="left:570px;top:280px;--d:0.59s" width="30" height="24" viewBox="0 0 30 24"><path d="M4 3 L26 12 L4 21 z" fill="#9aa0a6"/></svg>
+<svg class="kp-arr" style="left:840px;top:280px;--d:0.81s" width="30" height="24" viewBox="0 0 30 24"><path d="M4 3 L26 12 L4 21 z" fill="#9aa0a6"/></svg>
+<svg class="kp-arr" style="left:1110px;top:280px;--d:1.03s" width="30" height="24" viewBox="0 0 30 24"><path d="M4 3 L26 12 L4 21 z" fill="#9aa0a6"/></svg>
+<svg class="kp-arr" style="left:708px;top:383px;--d:0.59s" width="24" height="56" viewBox="0 0 24 56"><path d="M12 0 V38" stroke="#9aa0a6" stroke-width="2.5"/><path d="M2 36 L12 54 L22 36 z" fill="#9aa0a6"/></svg>
+<svg class="kp-arr" style="left:840px;top:512px;--d:0.81s" width="30" height="24" viewBox="0 0 30 24"><path d="M4 3 L26 12 L4 21 z" fill="#9aa0a6"/></svg>
+<svg class="kp-arr" style="left:1110px;top:512px;--d:1.03s" width="30" height="24" viewBox="0 0 30 24"><path d="M4 3 L26 12 L4 21 z" fill="#9aa0a6"/></svg>
+<div class="kp-bar"><span>GTM · 버튼·폼 이벤트 수집</span><i>→</i><span>GA4 · 전환·이탈 흐름 분석</span><i>→</i><span>대시보드 · 목표와 비교</span></div>
+<div class="kp-note">※ 목표는 추정입니다. GA4·GTM 태그 설치 전이라 이벤트는 설계안입니다.</div></div>
+
 </section>
 <section class="slide" id="s14" style="background:#ffffff">
 <img class="el pic" data-name="Picture 2" style="left:-1.0px;top:-1.0px;width:1442.0px;height:812.0px;" src="assets/image113.png" alt="" draggable="false">
