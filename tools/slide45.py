@@ -31,22 +31,24 @@ def box(x, y, color, badge_bg, letter, title, l1, l2):
 def build4():
     cap = 'rgba(255,255,255,.62)'
     inner = ''
-    # 3C
+    # 3C (오른쪽에 배치: 좌표는 왼쪽 기준으로 쓰고 통째로 옮긴다)
     inner += t(384, 32, '3C 분석', 38, 600, '#6ff0ff')
     inner += ('<svg style="position:absolute;left:0;top:0" width="800" height="695" viewBox="0 0 800 695">'
               '<circle cx="384" cy="251" r="175" fill="rgba(79,155,255,.28)" stroke="#4f9bff" stroke-width="3"/>'
               '<circle cx="509" cy="451" r="175" fill="rgba(125,250,200,.22)" stroke="#7dfac8" stroke-width="3"/>'
               '<circle cx="259" cy="451" r="175" fill="rgba(95,216,255,.26)" stroke="#5fd8ff" stroke-width="3"/></svg>')
     inner += t(384, 114, 'Customer', 19, 400, cap, 'letter-spacing:2px')
-    inner += t(384, 158, '고객', 34, 700, '#9cc6ff') + t(384, 204, '3040 부부', 25, 300) + t(384, 239, '충전·안전 불안', 25, 300)
+    inner += t(384, 158, '고객', 34, 700, '#9cc6ff') + t(384, 221, '충전·안전 불안', 25, 300)
     inner += t(535, 425, 'Company', 19, 400, cap, 'letter-spacing:2px')
     inner += t(535, 465, 'BYD', 34, 700, '#a6ffdc') + t(535, 508, '배터리·PHEV', 25, 300) + t(535, 543, '선입견은 약점', 25, 300)
     inner += t(219, 425, 'Competitor', 19, 400, cap, 'letter-spacing:2px')
     inner += t(219, 465, '경쟁사', 34, 700, '#9ae6ff') + t(219, 508, '투싼·스포티지', 25, 300) + t(219, 543, 'RAV4 PHEV', 25, 300)
     inner += t(384, 377, '기회', 22, 600)
+    inner = '<div style="position:absolute;left:982px;top:0">' + inner + '</div>'
     # 구분선
-    inner += '<div style="position:absolute;left:800px;top:35px;height:632px;border-left:1.5px dashed rgba(255,255,255,.28)"></div>'
-    # PESTEL
+    inner += '<div style="position:absolute;left:960px;top:35px;height:632px;border-left:1.5px dashed rgba(255,255,255,.28)"></div>'
+    # PESTEL (왼쪽에 배치)
+    inner += '<div style="position:absolute;left:-791px;top:0">'
     inner += t(1270, 32, 'PESTEL 분석', 38, 600, '#6ff0ff')
     inner += box(875, 93, '#4f9bff', '#4f9bff', 'P', '정책', '친환경차 정책', '보조금 기조')
     inner += box(1145, 93, '#5fd8ff', '#5fd8ff', 'E', '경제', '유가·유지비 부담', '가성비 중시')
@@ -54,6 +56,7 @@ def build4():
     inner += box(875, 385, '#7dfac8', '#7dfac8', 'T', '기술', '배터리·PHEV', '기술 발전')
     inner += box(1145, 385, '#4fd6c4', '#4fd6c4', 'E', '환경', '탄소중립', '배출 규제')
     inner += box(1416, 385, '#66b3cf', '#66b3cf', 'L', '법률', '배터리 안전', '인증·규제')
+    inner += '</div>'
     return ('<div class="el s4dia" data-name="3C PESTEL" style="left:67px;top:247px;width:1307px;height:521px;">'
             '<div style="position:absolute;left:0;top:0;width:1742px;height:695px;transform:scale(.7503);transform-origin:0 0;'
             "font-family:Pretendard,'Malgun Gothic',sans-serif;\">" + inner + '</div></div>')
@@ -69,7 +72,7 @@ def patch4(s):
 
 # ───────────────────────── 5번: 문제 카드 3장 ─────────────────────────
 CARDS = [  # 제목, 문제 문구, 대응 문구, 사진
-    ('중국 브랜드 선입견', '처음 보는 브랜드라 불안', '직접 보고 타 보는 체험', 's5_photo1.jpg'),
+    ('낯선 브랜드 선입견', '처음 보는 브랜드라 불안', '직접 보고 타 보는 체험', 's5_photo1.jpg'),
     ('배터리 안전성 우려', '충전·화재가 걱정된다', '배터리 기술 체험·설명', 's5_photo2.jpg'),
     ('충전·장거리 고민', '먼 길 충전이 부담된다', 'PHEV로 충전 걱정 해소', 's5_photo3.jpg'),
 ]
