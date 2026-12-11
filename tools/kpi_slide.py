@@ -16,7 +16,7 @@ STEP, T0 = 0.22, 0.15
 
 # (열, 행, 색, 제목, 이벤트, 큰 숫자, 설명)
 BOXES = [
-    (0, 0, BLUE, '① 광고 클릭', 'UTM', 'CTR 3~10%', '광고비 5,148만 원 (VAT 포함)'),
+    (0, 0, BLUE, '① 광고 클릭', 'UTM', 'CTR 3~5%', ''),
     (1, 0, BLUE, '② 랜딩 방문', 'page_view', '150,000명', '도전 목표'),
     (2, 0, BLUE, '③ CTA 클릭', 'click_cta', '클릭률 10%', '시승·팝업 버튼 각각'),
     (3, 0, BLUE, '④ 폼 작성 시작', 'form_start', '시작률 25%', '시승 클릭 중'),
@@ -73,6 +73,7 @@ CSS = f""".kp{{position:absolute;left:0;top:0;width:1440px;height:810px;{FONT}co
 .kp .kp-pill{{display:inline-block;margin-top:8px;padding:0 14px;height:27px;line-height:27px;border-radius:14px;background:#25272c;font-size:15.5px;color:#d3d6db}}
 .kp .kp-big{{margin-top:11px;font-size:31px;font-weight:700;line-height:40px}}
 .kp .kp-sub{{margin-top:3px;font-size:15.5px;color:#aab0b8}}
+.kp .kp-big:last-child,.kp .kp-big:has(+ .kp-sub:empty){{margin-top:23px}}
 .kp .kp-arr{{position:absolute}}
 .kp .kp-bar{{position:absolute;left:60px;top:652px;width:1320px;height:75px;box-sizing:border-box;border:1.5px solid #3b6fd1;border-radius:12px;background:#0d1526;display:flex;align-items:center;justify-content:space-around;font-size:24px;font-weight:300;color:#4ea6ff}}
 .kp .kp-bar i{{font-style:normal;color:#9aa0a6;font-size:26px}}
